@@ -1,5 +1,8 @@
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import {
+  Button as ButtonPrimitive,
+  type ButtonActionDetails,
+} from "@ui-sdk/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -48,14 +51,39 @@ const buttonVariants = cva(
   }
 )
 
+type ButtonProps = Omit<
+  React.ComponentProps<typeof ButtonPrimitive>,
+  "onClick"
+> &
+  VariantProps<typeof buttonVariants> & {
+    /**
+     * Runs when the button is pressed. Return a Promise to keep the button
+     * pending (`data-pending`, `aria-busy`) until it settles.
+     */
+    onClick?: (
+      event: React.MouseEvent<HTMLButtonElement>,
+      details: ButtonActionDetails
+    ) => unknown
+    /**
+     * @deprecated No-op: UI SDK's Button reads the element passed to `render`
+     * itself, so there is nothing to declare.
+     */
+    nativeButton?: boolean
+    borderBeam?: BorderBeamProp
+  }
+
+// UI SDK's Button owns `data-slot="button"`, `type`, `disabled` /
+// `aria-disabled` and `data-disabled` / `data-pending`. Every other prop and
+// the ref reach the DOM element, so `render={<Button … />}` works on any part.
 function Button({
   className,
   variant = "default",
   size = "default",
   borderBeam,
+  nativeButton: _nativeButton,
+  onClick,
   ...props
-}: ButtonPrimitive.Props &
-  VariantProps<typeof buttonVariants> & { borderBeam?: BorderBeamProp }) {
+}: ButtonProps) {
   // Flag a leading/trailing glyph so the size variants can even out its
   // optical padding. Only meaningful alongside a label — an icon-only button
   // is square and has no horizontal padding to correct.
@@ -73,10 +101,16 @@ function Button({
       defaults={{ size: "sm", className: "inline-flex align-middle" }}
     >
       <ButtonPrimitive
-        data-slot="button"
         data-lead-icon={leadIcon ? "" : undefined}
         data-trail-icon={trailIcon ? "" : undefined}
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={
+          typeof className === "function"
+            ? (state) => cn(buttonVariants({ variant, size }), className(state))
+            : cn(buttonVariants({ variant, size, className }))
+        }
+        onClick={
+          onClick as React.ComponentProps<typeof ButtonPrimitive>["onClick"]
+        }
         {...props}
       />
     </BeamWrap>
