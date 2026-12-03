@@ -14,13 +14,60 @@ import { ChevronDownIcon, ChevronUpIcon } from "@/components/ui/icon"
 // accordion-header, accordion-trigger, accordion-panel) and expose state as
 // `data-open` / `data-closed` / `data-disabled`.
 
+const ACCORDION_NAV_KEYS = new Set(["ArrowDown", "ArrowUp", "Home", "End"])
+
+/**
+ * Arrow-key navigation between triggers (decision 0099). UI SDK leaves focus
+ * where it is on arrow keys; Kernel keeps the WAI-ARIA optional pattern the
+ * Base UI build had: Down/Up move to the next/previous enabled trigger and
+ * wrap, Home/End jump to the first/last. Nested accordions handle their own.
+ */
+function moveAccordionFocus(event: React.KeyboardEvent<HTMLElement>) {
+  if (event.defaultPrevented || !ACCORDION_NAV_KEYS.has(event.key)) return
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const root = event.currentTarget
+  const current = (event.target as HTMLElement).closest<HTMLElement>(
+    '[data-slot="accordion-trigger"]'
+  )
+  if (!current || current.closest('[data-slot="accordion"]') !== root) return
+  const triggers = Array.from(
+    root.querySelectorAll<HTMLElement>('[data-slot="accordion-trigger"]')
+  ).filter(
+    (el) =>
+      el.closest('[data-slot="accordion"]') === root &&
+      !el.hasAttribute("data-disabled")
+  )
+  const index = triggers.indexOf(current)
+  if (triggers.length === 0) return
+  const last = triggers.length - 1
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? last
+        : event.key === "ArrowDown"
+          ? index >= last
+            ? 0
+            : index + 1
+          : index <= 0
+            ? last
+            : index - 1
+  event.preventDefault()
+  triggers[next]?.focus()
+}
+
 function Accordion({
   className,
+  onKeyDown,
   ...props
 }: React.ComponentProps<typeof AccordionRoot>) {
   return (
     <AccordionRoot
       className={cn("flex w-full flex-col", className)}
+      onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown?.(event)
+        moveAccordionFocus(event)
+      }}
       {...props}
     />
   )

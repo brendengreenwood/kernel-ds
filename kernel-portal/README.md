@@ -327,8 +327,9 @@ experimental with a concrete four-page domain-lineup blocker.
   transitions on the motion tokens (tw-animate classes removed from these
   components).
 - Accordion/ToggleGroup values are arrays; single-open is the default.
-- Behaviour deltas vs Base UI, not patched: accordion triggers no longer
-  move with arrow keys (Tab does); context menus open at the pointer and
+- Accordion arrow, Home and End keys move between triggers via a Kernel
+  handler (decision 0099); UI SDK alone leaves focus in place.
+- Behaviour deltas vs Base UI, not patched: context menus open at the pointer and
   need `tabIndex={0}` on the trigger for Shift+F10; submenus use UI SDK's
   default placement; `DirectionProvider` no longer drives behaviour (UI SDK
   reads `dir` from the DOM); Button `onClick` returning a Promise puts the

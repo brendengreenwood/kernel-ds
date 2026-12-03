@@ -235,8 +235,8 @@ own route, not a section of one long scroll.
   2026-12-03 — decision 0098; Base UI, `cmdk` and `vaul` are removed.
   Parts own `data-slot` (renames listed in 0098), popups render in the top
   layer, open/close motion is `data-starting-style` / `data-ending-style`.
-  Behaviour deltas left as they are: accordion triggers don't move with
-  arrow keys, context menus open at the pointer, submenus use UI SDK
+  Accordion arrow-key navigation is kept by a Kernel handler (decision
+  0099). Behaviour deltas left as they are: context menus open at the pointer, submenus use UI SDK
   placement, menu checkbox/radio items still stay open on click. Tabs
   still activate on arrow focus (decision 0023). The Radix → Base UI
   reports in `kernel-portal/.migration/` are history.
@@ -772,7 +772,7 @@ Per decision 0080, contracts separate strict code-public fields (variant axes, p
 
 ## Open questions
 
-- **UI SDK follow-ups (decision 0098):** Should the rewrite live in its own repository rather than a branch? Should the Install page stop describing the shadcn CLI path, which yields Base UI components? Should Kernel Studio's design agent use UI SDK's agent bridge? Should accordion arrow-key navigation be restored locally?
+- **UI SDK follow-ups (decision 0098):** Should the rewrite live in its own repository rather than a branch? Should Kernel Studio's design agent use UI SDK's agent bridge?
 
 - **`mobile-audit` measures comfort, not reachability** (2026-08-02). It checks
   overflow, clipping, sub-16px inputs and hit areas — and it reported 0/0/0/0

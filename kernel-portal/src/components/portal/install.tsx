@@ -6,27 +6,22 @@ import { Section } from "./section"
 import { typeStyles } from "@/lib/type-styles"
 import { cn } from "@kernel/ui/utils"
 
-const setup = `# a Tailwind v4 + shadcn/ui project (base-nova style)
+const setup = `# React 19 + Tailwind v4 (Vite shown; any bundler works)
 npm create vite@latest my-app -- --template react-ts
-npx shadcn@latest init`
+npm install tailwindcss @tailwindcss/vite`
 
-const tokens = `/* globals.css / index.css */
-@import "tailwindcss";
+const add = `# @kernel/ui is private while it is productionized: inside this repo it is a
+# workspace package, consumed as a file dependency.
+npm install ../packages/ui react-hook-form`
 
-/* Paste Kernel's token layer here — the full :root, .dark, and
-   @theme inline blocks from step 4. That layer IS Kernel; every
-   shadcn component re-themes off it. Native system fonts only. */`
+const tokens = `/* index.css — the whole Kernel layer in one import:
+   Tailwind, the token scales, the @theme maps and the touch rules.
+   Native system fonts only; no web-font links. */
+@import "@kernel/ui/styles.css";`
 
-const add = `npx shadcn@latest add accordion alert alert-dialog aspect-ratio avatar \\
-  badge breadcrumb button calendar card carousel chart checkbox collapsible \\
-  command context-menu dialog drawer dropdown-menu form hover-card input \\
-  input-otp label menubar navigation-menu pagination popover progress \\
-  radio-group resizable scroll-area select separator sheet sidebar skeleton \\
-  slider sonner switch table tabs textarea toggle toggle-group tooltip`
-
-const icons = `// Kernel icons are MDI, not lucide (decision 0019).
-// shadcn generates components that import from "lucide-react" —
-// redirect those to the shim; it exports the same glyph names.
+const icons = `// Components come from the package root; icons are MDI behind
+// lucide-style names (decision 0019) — never import lucide-react.
+import { Button, Dialog, DialogContent, DialogTrigger } from "@kernel/ui"
 import { Search, ChevronRight } from "@kernel/ui/icon"`
 
 const usage = `<Button>Book load</Button>                        {/* --primary + --control-h */}
@@ -44,31 +39,32 @@ export function InstallSection() {
       id="install"
       eyebrow="Get started"
       title="Install & usage"
-      lead="Kernel is a Tailwind v4 token layer for shadcn/ui — components from @kernel/ui on UI SDK behaviours, icons from MDI, native fonts only. There's no package to add: the token layer in this repo is the source of truth. Drop it into a shadcn project and every component re-themes."
+      lead="Kernel ships as one package: @kernel/ui carries the components, the token layer and the icon shim. Components run on UI SDK behaviours (decision 0098), icons are MDI, fonts are native. Install the package, import one stylesheet, and build from its exports."
     >
       <div className="space-y-6">
         <div>
           <h4 className={cn("mb-3", typeStyles.overline)}>
-            1 · Start from a shadcn/ui project
+            1 · Start from a React 19 + Tailwind v4 project
           </h4>
           <CodeBlock lang="terminal" code={setup} />
         </div>
         <div>
           <h4 className={cn("mb-3", typeStyles.overline)}>
-            2 · Drop in the Kernel token layer
-          </h4>
-          <CodeBlock lang="globals.css" code={tokens} />
-        </div>
-        <div>
-          <h4 className={cn("mb-3", typeStyles.overline)}>
-            3 · Add the components
+            2 · Add @kernel/ui
           </h4>
           <CodeBlock lang="terminal" code={add} />
           <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-muted-foreground">
-            Components resolve to <span className="font-mono text-foreground">base-nova</span> (Base UI) when added with the shadcn CLI — Kernel's own wrappers in @kernel/ui run on UI SDK —
-            not Radix. Generated files import <span className="font-mono text-foreground">lucide-react</span> —
-            redirect those to the MDI shim:
+            The package brings its own behaviour layer (
+            <span className="font-mono text-foreground">@ui-sdk/react</span>). Don't add components
+            with the shadcn CLI: it generates Base UI or Radix versions that take the Kernel theme
+            but not Kernel's variants, slots or behaviour.
           </p>
+        </div>
+        <div>
+          <h4 className={cn("mb-3", typeStyles.overline)}>
+            3 · Import the stylesheet and the components
+          </h4>
+          <CodeBlock lang="index.css" code={tokens} />
           <div className="mt-3">
             <CodeBlock lang="tsx" code={icons} />
           </div>
@@ -84,14 +80,14 @@ export function InstallSection() {
             5 · Complete token reference
           </h4>
           <p className="mb-3 max-w-[68ch] text-[13.5px] leading-relaxed text-muted-foreground">
-            The entire Kernel token layer, rendered live from the portal's own{" "}
-            <span className="font-mono text-foreground">src/index.css</span> — scales, role tokens,
+            The entire Kernel token layer, rendered live from{" "}
+            <span className="font-mono text-foreground">@kernel/ui/styles.css</span> — scales, role tokens,
             statuses, commodities, viz series, control heights, motion, and the{" "}
             <span className="font-mono text-foreground">@theme inline</span> maps that expose every
-            token as a Tailwind utility. Copy it whole; the <span className="font-mono text-foreground">.dark</span>{" "}
+            token as a Tailwind utility. The import in step 3 brings all of it; the <span className="font-mono text-foreground">.dark</span>{" "}
             block carries the mode overrides.
           </p>
-          <CodeBlock lang="src/index.css" code={indexCss.trim()} scroll />
+          <CodeBlock lang="@kernel/ui/styles.css" code={indexCss.trim()} scroll />
         </div>
       </div>
     </Section>
