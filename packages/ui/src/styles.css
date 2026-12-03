@@ -1,6 +1,9 @@
 /* GENERATED from ./styles/*.css — the partials are the source of truth.
    Edit those, then regenerate (node packages/ui/scripts/generate-styles.mjs
    or npm run ds:generate); never hand-edit this file. */
+/* UI SDK adds its behaviour CSS in this layer; declared first so every
+   Kernel style wins over it (see UI SDK "Styling and Animation"). */
+@layer ui-sdk;
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";

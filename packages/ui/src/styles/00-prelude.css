@@ -1,3 +1,6 @@
+/* UI SDK adds its behaviour CSS in this layer; declared first so every
+   Kernel style wins over it (see UI SDK "Styling and Animation"). */
+@layer ui-sdk;
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";

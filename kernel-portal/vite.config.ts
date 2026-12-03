@@ -101,6 +101,8 @@ export default defineConfig({
       "react-dom",
       "react-hook-form",
       "@base-ui/react",
+      "@ui-sdk/core",
+      "@ui-sdk/react",
       "@formkit/auto-animate",
       "@mdi/js",
       "@number-flow/react",
