@@ -1,14 +1,35 @@
 import * as React from "react"
-import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import {
+  Popover as PopoverRoot,
+  PopoverContent as PopoverContentPart,
+  PopoverDescription as PopoverDescriptionPart,
+  PopoverTitle as PopoverTitlePart,
+  PopoverTrigger as PopoverTriggerPart,
+  type PopoverProps,
+} from "@ui-sdk/react/popover"
 
 import { cn } from "@/lib/utils"
 
-function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />
+// UI SDK parts own their `data-slot` (popover-trigger, popover-content,
+// popover-title, popover-description) and render in the browser's top layer,
+// so there is no Portal or Positioner part: placement goes on the content.
+
+type PopoverContentPartProps = React.ComponentProps<typeof PopoverContentPart>
+
+/** UI SDK's sides, plus the logical names Base UI used for `start` and `end`. */
+type PopoverSide =
+  | NonNullable<PopoverContentPartProps["side"]>
+  | "inline-start"
+  | "inline-end"
+
+function Popover(props: PopoverProps) {
+  return <PopoverRoot {...props} />
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
+function PopoverTrigger(
+  props: React.ComponentProps<typeof PopoverTriggerPart>
+) {
+  return <PopoverTriggerPart {...props} />
 }
 
 function PopoverContent({
@@ -18,30 +39,21 @@ function PopoverContent({
   side = "bottom",
   sideOffset = 4,
   ...props
-}: PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+}: Omit<PopoverContentPartProps, "side"> & { side?: PopoverSide }) {
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        className="isolate z-50"
-      >
-        <PopoverPrimitive.Popup
-          data-slot="popover-content"
-          className={cn(
-            "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-            className
-          )}
-          {...props}
-        />
-      </PopoverPrimitive.Positioner>
-    </PopoverPrimitive.Portal>
+    <PopoverContentPart
+      align={align}
+      alignOffset={alignOffset}
+      side={
+        side === "inline-start" ? "start" : side === "inline-end" ? "end" : side
+      }
+      sideOffset={sideOffset}
+      className={cn(
+        "flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -55,23 +67,21 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+function PopoverTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverTitlePart>) {
   return (
-    <PopoverPrimitive.Title
-      data-slot="popover-title"
-      className={cn("font-medium", className)}
-      {...props}
-    />
+    <PopoverTitlePart className={cn("font-medium", className)} {...props} />
   )
 }
 
 function PopoverDescription({
   className,
   ...props
-}: PopoverPrimitive.Description.Props) {
+}: React.ComponentProps<typeof PopoverDescriptionPart>) {
   return (
-    <PopoverPrimitive.Description
-      data-slot="popover-description"
+    <PopoverDescriptionPart
       className={cn("text-muted-foreground", className)}
       {...props}
     />

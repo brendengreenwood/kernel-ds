@@ -1,60 +1,92 @@
 "use client"
 
 import * as React from "react"
-import { Drawer as DrawerPrimitive } from "vaul"
+import {
+  Drawer as DrawerRoot,
+  DrawerBackdrop as DrawerBackdropPart,
+  DrawerClose as DrawerClosePart,
+  DrawerContent as DrawerContentPart,
+  DrawerDescription as DrawerDescriptionPart,
+  DrawerTitle as DrawerTitlePart,
+  DrawerTrigger as DrawerTriggerPart,
+  type DrawerProps as DrawerRootProps,
+} from "@ui-sdk/react/drawer"
 
 import { cn } from "@/lib/utils"
 
-const DRAWER_FOCUSABLE_SELECTOR = [
-  "a[href]",
-  "button:not([disabled])",
-  "textarea:not([disabled])",
-  "input:not([disabled]):not([type='hidden'])",
-  "select:not([disabled])",
-  "[tabindex]:not([tabindex='-1'])",
-].join(",")
+// UI SDK parts own their `data-slot` (drawer-trigger, drawer-backdrop,
+// drawer-viewport, drawer-content, drawer-title, drawer-description,
+// drawer-close) and render in the browser's top layer, so there is no Portal
+// part. The drawer positions and translates the content, manages the
+// backdrop's opacity, traps focus and respects reduced motion itself.
 
-function getDrawerFocusable(container: HTMLElement) {
-  return Array.from(container.querySelectorAll<HTMLElement>(DRAWER_FOCUSABLE_SELECTOR)).filter((element) => {
-    if (element.getAttribute("aria-hidden") === "true") return false
-    const rect = element.getBoundingClientRect()
-    return rect.width > 0 && rect.height > 0
-  })
+type DrawerProps = DrawerRootProps & {
+  /** The edge the drawer comes from. Alias of `side`, kept from the vaul API. */
+  direction?: "top" | "right" | "bottom" | "left"
+  /** @deprecated No effect: UI SDK Drawer does not scale the page behind it (see `DrawerOutlet` keyframes). */
+  shouldScaleBackground?: boolean
 }
 
 function Drawer({
+  direction,
+  shouldScaleBackground: _shouldScaleBackground,
+  side,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Root>) {
-  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
+}: DrawerProps) {
+  return <DrawerRoot side={side ?? direction} {...props} />
+}
+
+/**
+ * `asChild` is kept from the vaul API: the single child element becomes the
+ * part's element, the same as passing it to `render`.
+ */
+function asChildProps<Props extends { children?: unknown; render?: unknown }>(
+  asChild: boolean | undefined,
+  props: Props
+): Props {
+  const child = props.children
+  if (!asChild || !React.isValidElement<{ children?: React.ReactNode }>(child)) {
+    return props
+  }
+  return { ...props, render: child, children: child.props.children }
 }
 
 function DrawerTrigger({
+  asChild,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+}: React.ComponentProps<typeof DrawerTriggerPart> & {
+  /** Renders the single child element as the trigger. Same as `render`. */
+  asChild?: boolean
+}) {
+  return <DrawerTriggerPart {...asChildProps(asChild, props)} />
 }
 
-function DrawerPortal({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
-  return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
+/**
+ * Kept for source compatibility: UI SDK popups render in the top layer, so a
+ * portal has nothing to do. Renders its children in place.
+ */
+function DrawerPortal({ children }: { children?: React.ReactNode }) {
+  return <>{children}</>
 }
 
 function DrawerClose({
+  asChild,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Close>) {
-  return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
+}: React.ComponentProps<typeof DrawerClosePart> & {
+  /** Renders the single child element as the close button. Same as `render`. */
+  asChild?: boolean
+}) {
+  return <DrawerClosePart {...asChildProps(asChild, props)} />
 }
 
 function DrawerOverlay({
   className,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Overlay>) {
+}: React.ComponentProps<typeof DrawerBackdropPart>) {
   return (
-    <DrawerPrimitive.Overlay
-      data-slot="drawer-overlay"
+    <DrawerBackdropPart
       className={cn(
-        "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
       {...props}
@@ -65,78 +97,24 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
-  onKeyDown,
-  ref,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
-  const handleRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      if (typeof ref === "function") {
-        ref(node)
-      } else if (ref) {
-        ref.current = node
-      }
-
-      if (!node) return
-
-      window.setTimeout(() => {
-        if (!node.isConnected || node.contains(document.activeElement)) return
-        const [firstFocusable] = getDrawerFocusable(node)
-        ;(firstFocusable ?? node).focus()
-      }, 0)
-    },
-    [ref]
-  )
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    onKeyDown?.(event)
-    if (event.defaultPrevented || event.key !== "Tab") return
-
-    const content = event.currentTarget
-    const focusable = getDrawerFocusable(content)
-
-    if (focusable.length === 0) {
-      event.preventDefault()
-      content.focus()
-      return
-    }
-
-    const first = focusable[0]
-    const last = focusable[focusable.length - 1]
-    const active = document.activeElement
-
-    if (event.shiftKey) {
-      if (!content.contains(active) || active === first) {
-        event.preventDefault()
-        last.focus()
-      }
-      return
-    }
-
-    if (!content.contains(active) || active === last) {
-      event.preventDefault()
-      first.focus()
-    }
-  }
-
+}: Omit<React.ComponentProps<typeof DrawerContentPart>, "children"> & {
+  children?: React.ReactNode
+}) {
   return (
-    <DrawerPortal data-slot="drawer-portal">
+    <>
       <DrawerOverlay />
-      <DrawerPrimitive.Content
-        ref={handleRef}
-        tabIndex={-1}
-        data-slot="drawer-content"
+      <DrawerContentPart
         className={cn(
-          "group/drawer-content fixed z-50 flex h-auto flex-col bg-popover text-sm text-popover-foreground data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=bottom]:rounded-t-xl data-[vaul-drawer-direction=bottom]:border-t data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=left]:rounded-r-xl data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=right]:rounded-l-xl data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=top]:rounded-b-xl data-[vaul-drawer-direction=top]:border-b data-[vaul-drawer-direction=left]:sm:max-w-sm data-[vaul-drawer-direction=right]:sm:max-w-sm",
+          "group/drawer-content flex h-auto flex-col bg-popover text-sm text-popover-foreground outline-none data-[side=bottom]:max-h-[80vh] data-[side=bottom]:rounded-t-xl data-[side=bottom]:border-t data-[side=left]:w-3/4 data-[side=left]:rounded-r-xl data-[side=left]:border-r data-[side=right]:w-3/4 data-[side=right]:rounded-l-xl data-[side=right]:border-l data-[side=top]:max-h-[80vh] data-[side=top]:rounded-b-xl data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
           className
         )}
-        onKeyDown={handleKeyDown}
         {...props}
       >
-        <div className="mx-auto mt-4 hidden h-1 w-[100px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
+        <div className="mx-auto mt-4 hidden h-1 w-[100px] shrink-0 rounded-full bg-muted group-data-[side=bottom]/drawer-content:block" />
         {children}
-      </DrawerPrimitive.Content>
-    </DrawerPortal>
+      </DrawerContentPart>
+    </>
   )
 }
 
@@ -145,7 +123,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-0.5 md:text-left",
+        "flex flex-col gap-0.5 p-4 group-data-[side=bottom]/drawer-content:text-center group-data-[side=top]/drawer-content:text-center md:gap-0.5 md:text-left",
         className
       )}
       {...props}
@@ -166,10 +144,9 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
 function DrawerTitle({
   className,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Title>) {
+}: React.ComponentProps<typeof DrawerTitlePart>) {
   return (
-    <DrawerPrimitive.Title
-      data-slot="drawer-title"
+    <DrawerTitlePart
       className={cn(
         "font-heading text-base font-medium text-foreground",
         className
@@ -182,10 +159,9 @@ function DrawerTitle({
 function DrawerDescription({
   className,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Description>) {
+}: React.ComponentProps<typeof DrawerDescriptionPart>) {
   return (
-    <DrawerPrimitive.Description
-      data-slot="drawer-description"
+    <DrawerDescriptionPart
       className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
