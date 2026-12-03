@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 import { BeamWrap, type BorderBeamProp } from "@/components/ui/border-beam"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -53,9 +53,16 @@ const buttonVariants = cva(
 
 type ButtonProps = Omit<
   React.ComponentProps<typeof ButtonPrimitive>,
-  "onClick"
+  "onClick" | "children"
 > &
   VariantProps<typeof buttonVariants> & {
+    children?: React.ReactNode
+    /**
+     * Names the element for styling hooks. A part that renders through this
+     * Button (`render={<Button />}`) passes its own slot here, and a caller
+     * can name a specialised button (`pane-pill`). Defaults to `button`.
+     */
+    "data-slot"?: string
     /**
      * Runs when the button is pressed. Return a Promise to keep the button
      * pending (`data-pending`, `aria-busy`) until it settles.
@@ -82,15 +89,25 @@ function Button({
   borderBeam,
   nativeButton: _nativeButton,
   onClick,
+  render,
+  "data-slot": slot,
   ...props
 }: ButtonProps) {
   // Flag a leading/trailing glyph so the size variants can even out its
   // optical padding. Only meaningful alongside a label — an icon-only button
   // is square and has no horizontal padding to correct.
-  const kids =
-    typeof props.children === "function"
-      ? []
-      : React.Children.toArray(props.children)
+  const kids = React.Children.toArray(props.children)
+
+  // UI SDK's Button writes `data-slot="button"` over any prop, but props on
+  // the element handed to `render` win. Route a caller's slot through there
+  // so Kernel slot names (dialog-trigger, pane-pill, …) survive composition.
+  const rendered =
+    slot === undefined || typeof render === "function"
+      ? render
+      : React.cloneElement(
+          (render ?? <button />) as React.ReactElement<Record<string, unknown>>,
+          { "data-slot": slot }
+        )
   const hasLabel = kids.some((k) => typeof k === "string" || typeof k === "number")
   const leadIcon = hasLabel && React.isValidElement(kids[0])
   const trailIcon = hasLabel && React.isValidElement(kids[kids.length - 1])
@@ -111,6 +128,7 @@ function Button({
         onClick={
           onClick as React.ComponentProps<typeof ButtonPrimitive>["onClick"]
         }
+        render={rendered}
         {...props}
       />
     </BeamWrap>

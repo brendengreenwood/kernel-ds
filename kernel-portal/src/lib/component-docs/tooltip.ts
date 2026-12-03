@@ -24,7 +24,7 @@ export const tooltipDoc: ComponentDoc = parseComponentDoc({
         "Don't wrap disabled controls without care; a `disabled` element emits no hover events, so make the trigger focusable.",
       ],
     },
-    { kind: "anatomy", slots: ["tooltip-provider", "tooltip", "tooltip-trigger", "tooltip-content"] },
+    { kind: "anatomy", slots: ["tooltip-trigger", "tooltip-content"] },
     {
       kind: "useCases",
       use: [

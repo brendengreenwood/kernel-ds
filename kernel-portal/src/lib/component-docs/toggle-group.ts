@@ -24,7 +24,7 @@ export const toggleGroupDoc: ComponentDoc = parseComponentDoc({
         "Don't leave a required single-select group with nothing selected and no default.",
       ],
     },
-    { kind: "anatomy", slots: ["toggle-group", "toggle-group-item"] },
+    { kind: "anatomy", slots: ["toggle-group", "toggle"] },
     {
       kind: "useCases",
       use: [

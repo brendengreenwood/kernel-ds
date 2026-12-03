@@ -16,9 +16,8 @@
   [data-slot="button"],
   [data-slot="select-trigger"],
   [data-slot="toggle"],
-  [data-slot="toggle-group-item"],
   [data-slot="pagination-link"],
-  [data-slot="menubar-trigger"] {
+  [data-slot="menubar"] > [data-slot="menu-trigger"] {
     position: relative;
   }
   /* dialog-close is the third instance of the select-trigger shape, and the
@@ -37,11 +36,10 @@
   [data-slot="button"]::after,
   [data-slot="select-trigger"]::after,
   [data-slot="toggle"]::after,
-  [data-slot="toggle-group-item"]::after,
   [data-slot="pagination-link"]::after,
   [data-slot="message-scroller-button"]::after,
   [data-slot="dialog-close"]::after,
-  [data-slot="menubar-trigger"]::after {
+  [data-slot="menubar"] > [data-slot="menu-trigger"]::after {
     content: "";
     position: absolute;
     top: min(0px, calc((100% - 44px) / 2));
@@ -75,7 +73,7 @@
      triggers sit edge to edge in a strip, so an ::after grown sideways lands
      on its neighbour. Compact tabs are the ones that need this — they sit at
      --control-h-sm, which is 40px even after the tokens grow. */
-  [data-slot="tabs-trigger"] { min-height: 2.75rem; }
+  [data-slot="tabs-tab"] { min-height: 2.75rem; }
 }
 
 /*

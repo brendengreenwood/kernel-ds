@@ -27,11 +27,9 @@ export const drawerDoc: ComponentDoc = parseComponentDoc({
     {
       kind: "anatomy",
       slots: [
-        "drawer",
         "drawer-trigger",
-        "drawer-portal",
         "drawer-close",
-        "drawer-overlay",
+        "drawer-backdrop",
         "drawer-content",
         "drawer-header",
         "drawer-footer",

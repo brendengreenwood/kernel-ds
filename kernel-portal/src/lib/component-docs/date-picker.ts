@@ -28,7 +28,6 @@ export const datePickerDoc: ComponentDoc = parseComponentDoc({
       kind: "anatomy",
       slots: [
         "calendar",
-        "popover",
         "popover-trigger",
         "popover-content",
         "popover-header",

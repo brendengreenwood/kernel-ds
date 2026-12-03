@@ -23,7 +23,7 @@ export const collapsibleDoc: ComponentDoc = parseComponentDoc({
         "Don't chain several Collapsibles where one section's state should close the others; that's Accordion's job.",
       ],
     },
-    { kind: "anatomy", slots: ["collapsible", "collapsible-trigger", "collapsible-content"] },
+    { kind: "anatomy", slots: ["collapsible", "collapsible-trigger", "collapsible-panel"] },
     {
       kind: "useCases",
       use: [

@@ -41,18 +41,18 @@
     background: var(--card);
     padding: calc(var(--spacing) * 0.75);
   }
-  [data-v2-segmented] [data-slot="toggle-group-item"] {
+  [data-v2-segmented] [data-slot="toggle"] {
     border: 0 !important;
     border-radius: calc(var(--radius) - var(--spacing));
     background: transparent;
     color: var(--muted-foreground);
   }
-  [data-v2-segmented] [data-slot="toggle-group-item"]:hover {
+  [data-v2-segmented] [data-slot="toggle"]:hover {
     background: transparent;
     color: var(--foreground);
   }
-  [data-v2-segmented] [data-slot="toggle-group-item"][aria-pressed="true"],
-  [data-v2-segmented] [data-slot="toggle-group-item"][data-state="on"] {
+  [data-v2-segmented] [data-slot="toggle"][aria-pressed="true"],
+  [data-v2-segmented] [data-slot="toggle"][data-pressed] {
     background: var(--v2-seg-active);
     color: var(--v2-seg-active-foreground);
   }
@@ -122,7 +122,7 @@
   padding: calc(var(--spacing) * 0.75);
   gap: calc(var(--spacing) * 0.5);
 }
-[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-tab"] {
   border-radius: calc(var(--radius) - var(--spacing));
   border: 0;
   background: transparent;
@@ -131,13 +131,13 @@
 /* Scoped off :focus-visible — see the note on the pill strip below: an
    unconditional `box-shadow: none` erases the focus ring along with the
    active segment's lift, because both are box-shadows. */
-[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-trigger"]:not(:focus-visible) {
+[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-tab"]:not(:focus-visible) {
   box-shadow: none;
 }
-[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-trigger"]:hover {
+[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-tab"]:hover {
   color: var(--foreground);
 }
-[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-trigger"][data-active] {
+[data-slot="tabs-list"][data-v2-segmented] [data-slot="tabs-tab"][data-selected] {
   background: color-mix(in oklch, var(--foreground) 10%, transparent);
   color: var(--foreground);
 }
@@ -194,7 +194,7 @@
   border: 1px solid var(--border);
   background: transparent;
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"] {
   border-radius: 0 !important;
   padding-inline: calc(var(--spacing) * 3.5) !important;
 }
@@ -205,30 +205,30 @@
    took the keyboard indicator with it and left these tabs with no focus state
    at all. Same reason the segmented control below is scoped this way. */
 [data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented])
-  [data-slot="tabs-trigger"]:not(:focus-visible) {
+  [data-slot="tabs-tab"]:not(:focus-visible) {
   box-shadow: none !important;
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"] + [data-slot="tabs-tab"] {
   border-inline-start: 1px solid var(--border);
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"]:first-child {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"]:first-child {
   border-start-start-radius: 9999px !important;
   border-end-start-radius: 9999px !important;
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"]:last-child {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"]:last-child {
   border-start-end-radius: 9999px !important;
   border-end-end-radius: 9999px !important;
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"]:not([data-active]):hover {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"]:not([data-selected]):hover {
   background: color-mix(in oklch, var(--foreground) 4%, transparent);
   color: var(--foreground);
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"][data-active] {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"][data-selected] {
   background: var(--v2-seg-active) !important;
   color: var(--v2-seg-active-foreground) !important;
   border-inline-start-color: transparent;
 }
-[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-trigger"][data-active] + [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-variant="pill"]:not([data-v2-segmented]) [data-slot="tabs-tab"][data-selected] + [data-slot="tabs-tab"] {
   border-inline-start-color: transparent;
 }
 
@@ -237,11 +237,11 @@
    slices of the same table, so they carry the weight of navigation rather than
    the weight of a button. The DS sizes (32 / 44) sit them below the search field
    they share a column with; 36 / 48 puts the folder strip level with it. */
-[data-slot="tabs-list"][data-size="compact"] [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-size="compact"] [data-slot="tabs-tab"] {
   height: calc(var(--spacing) * 9) !important;
   font-size: 0.875rem !important;
 }
-[data-slot="tabs-list"][data-size="comfortable"] [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-size="comfortable"] [data-slot="tabs-tab"] {
   height: calc(var(--spacing) * 12) !important;
   font-size: 1rem !important;
 }

@@ -286,13 +286,10 @@ function MustChooseDialog() {
   return (
     <Dialog
       open={open}
-      disablePointerDismissal
-      onOpenChange={(next, details) => {
-        // the only way out is an explicit choice: refuse Escape, allow Close buttons
-        const reason = String(details?.reason ?? "").toLowerCase()
-        if (!next && !reason.includes("close") && !reason.includes("imperative")) return
-        setOpen(next)
-      }}
+      // the only way out is an explicit choice: Escape and outside presses are
+      // refused, Close parts still close
+      dismissible={false}
+      onOpenChange={setOpen}
     >
       <DialogTrigger render={<Button variant="outline" size="sm">Must choose</Button>} />
       <DialogContent showCloseButton={false} width="xs">

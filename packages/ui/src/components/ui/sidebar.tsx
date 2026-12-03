@@ -263,8 +263,8 @@ function SidebarTrigger({
 
   return (
     <Button
-      // UI SDK's Button owns `data-slot="button"`; target `data-sidebar`.
       data-sidebar="trigger"
+      data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
       className={cn(className)}

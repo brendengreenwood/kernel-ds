@@ -26,7 +26,7 @@ export const accordionDoc: ComponentDoc = parseComponentDoc({
     },
     {
       kind: "anatomy",
-      slots: ["accordion", "accordion-item", "accordion-trigger", "accordion-trigger-icon", "accordion-content"],
+      slots: ["accordion", "accordion-item", "accordion-trigger", "accordion-trigger-icon", "accordion-panel"],
     },
     {
       kind: "useCases",

@@ -309,11 +309,12 @@ function ComboboxEmpty({
   className,
   ...props
 }: WithClassName<React.ComponentProps<typeof ComboboxEmptyPart>>) {
-  // The part only renders while no item matches.
+  // The part stays in the page as a live region and only fills while no
+  // item matches, so its layout applies only when it has content.
   return (
     <ComboboxEmptyPart
       className={cn(
-        "flex w-full justify-center py-2 text-center text-sm text-muted-foreground",
+        "w-full justify-center text-center text-sm text-muted-foreground not-empty:flex not-empty:py-2",
         className
       )}
       {...props}

@@ -195,12 +195,32 @@ function extractKeys(axisBody) {
   return keys;
 }
 
-/** Extract all `data-slot="..."` literal values from a source string. */
+// UI SDK parts own their `data-slot`: a wrapper never writes the literal, the
+// part does, named after the part in kebab case (DialogContent → dialog-content).
+// Popup roots only share state and render no element, so they have no slot.
+const UI_SDK_ELEMENTLESS_ROOTS = new Set([
+  "dialog", "alert-dialog", "drawer", "popover", "hover-card", "tooltip", "menu", "select", "combobox",
+]);
+const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+/**
+ * Extract every slot a source file renders: `data-slot="..."` literals plus
+ * the slots of the UI SDK parts it imports.
+ */
 function extractDataSlots(src) {
   const slots = new Set();
   const re = /data-slot=["']([^"']+)["']/g;
   let m;
   while ((m = re.exec(src)) !== null) slots.add(m[1]);
+  for (const imp of src.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*["']@ui-sdk\/react\/[a-z-]+["']/g)) {
+    for (const spec of imp[1].split(",")) {
+      const name = spec.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0].trim();
+      if (!/^[A-Z]/.test(name) || /(Props|State|Details|Reason|Controller|Options)$/.test(name)) continue;
+      // Submenu parts reuse the menu's own slots (docs: Menu → Data Attributes).
+      const slot = kebab(name).replace(/^menu-sub-(trigger|content)$/, "menu-$1");
+      if (!UI_SDK_ELEMENTLESS_ROOTS.has(slot) && slot !== "menu-sub") slots.add(slot);
+    }
+  }
   return slots;
 }
 
@@ -241,7 +261,13 @@ for (const [slug, doc] of Object.entries(componentDocs)) {
 
   const srcAll = files.map((f) => readFileSync(f, "utf8")).join("\n");
   const cvaAxes = extractCvaVariants(srcAll);
+  // A wrapper also renders the slots of the Kernel components it composes
+  // (Menubar builds its menus from DropdownMenu), one import level deep.
   const dataSlots = extractDataSlots(srcAll);
+  for (const m of srcAll.matchAll(/from\s*["']@\/components\/ui\/([a-z-]+)["']/g)) {
+    const sibling = resolve(uiDir, `${m[1]}.tsx`);
+    if (existsSync(sibling)) for (const slot of extractDataSlots(readFileSync(sibling, "utf8"))) dataSlots.add(slot);
+  }
 
   for (const block of doc.docs ?? []) {
     if (block.kind === "variants") {

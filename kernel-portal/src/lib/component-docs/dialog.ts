@@ -28,11 +28,9 @@ export const dialogDoc: ComponentDoc = parseComponentDoc({
     {
       kind: "anatomy",
       slots: [
-        "dialog",
         "dialog-trigger",
-        "dialog-portal",
         "dialog-close",
-        "dialog-overlay",
+        "dialog-backdrop",
         "dialog-content",
         "dialog-header",
         "dialog-body",

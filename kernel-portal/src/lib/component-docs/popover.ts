@@ -27,7 +27,6 @@ export const popoverDoc: ComponentDoc = parseComponentDoc({
     {
       kind: "anatomy",
       slots: [
-        "popover",
         "popover-trigger",
         "popover-content",
         "popover-header",

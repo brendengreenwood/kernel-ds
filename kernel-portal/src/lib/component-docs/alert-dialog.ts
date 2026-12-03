@@ -27,10 +27,8 @@ export const alertDialogDoc: ComponentDoc = parseComponentDoc({
     {
       kind: "anatomy",
       slots: [
-        "alert-dialog",
         "alert-dialog-trigger",
-        "alert-dialog-portal",
-        "alert-dialog-overlay",
+        "alert-dialog-backdrop",
         "alert-dialog-content",
         "alert-dialog-header",
         "alert-dialog-footer",
@@ -38,7 +36,7 @@ export const alertDialogDoc: ComponentDoc = parseComponentDoc({
         "alert-dialog-title",
         "alert-dialog-description",
         "alert-dialog-action",
-        "alert-dialog-cancel",
+        "alert-dialog-close",
       ],
     },
     {

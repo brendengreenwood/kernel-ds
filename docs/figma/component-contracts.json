@@ -8,7 +8,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/accordion.tsx"
       ],
-      "sourceHash": "0f3d12d8a8f0d5cb3f993fc890a188d2de3d8a524da3e213514d2ece25f187e4",
+      "sourceHash": "0ba50f4601424bb4f2c1b225a6b6ce1d2320a978db812b3934866317a23a237d",
       "variantAxes": {},
       "publicProperties": [
         "children",
@@ -17,33 +17,29 @@
       "propTypeExpressions": [
         {
           "component": "Accordion",
-          "type": "AccordionPrimitive.Root.Props"
+          "type": "React.ComponentProps<typeof AccordionRoot>"
         },
         {
           "component": "AccordionContent",
-          "type": "AccordionPrimitive.Panel.Props"
+          "type": "Omit< React.ComponentProps<typeof AccordionPanelPart>, \"children\" | \"className\" > & { children?: React.ReactNode /** Applied to the inner padding wrapper, as before. */ className?: string }"
         },
         {
           "component": "AccordionItem",
-          "type": "AccordionPrimitive.Item.Props"
+          "type": "React.ComponentProps<typeof AccordionItemPart>"
         },
         {
           "component": "AccordionTrigger",
-          "type": "AccordionPrimitive.Trigger.Props"
+          "type": "Omit<React.ComponentProps<typeof AccordionTriggerPart>, \"children\"> & { children?: React.ReactNode }"
         }
       ],
       "slots": [
-        "accordion",
-        "accordion-content",
-        "accordion-item",
-        "accordion-trigger",
         "accordion-trigger-icon"
       ],
       "requiredTokenRoles": [],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "8b1d6e99ab30f133f4172e579c8e9533c22fe80ee34ff607cbe4a410cbeae935"
+      "contractHash": "67bcf6907e2f1e6fedc610a23327e1be3d0479f001d45983bd97c6662da609df"
     },
     {
       "entityId": "component.alert",
@@ -100,9 +96,10 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/alert-dialog.tsx"
       ],
-      "sourceHash": "e82157462b28d768ecb1e33f0591258029c459220653e97079de8718261f7385",
+      "sourceHash": "b4dcf8989ad4c56588ec1065bdc3a8507256605fbf2549a1ce90a115fd474b9c",
       "variantAxes": {},
       "publicProperties": [
+        "children",
         "className",
         "size",
         "variant"
@@ -110,7 +107,7 @@
       "propTypeExpressions": [
         {
           "component": "AlertDialog",
-          "type": "AlertDialogPrimitive.Root.Props"
+          "type": "{ children?: React.ReactNode }"
         },
         {
           "component": "AlertDialogAction",
@@ -118,15 +115,15 @@
         },
         {
           "component": "AlertDialogCancel",
-          "type": "AlertDialogPrimitive.Close.Props & Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">"
+          "type": "React.ComponentProps<typeof AlertDialogClosePart> & Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">"
         },
         {
           "component": "AlertDialogContent",
-          "type": "AlertDialogPrimitive.Popup.Props & { size?: \"default\" | \"sm\" }"
+          "type": "Omit<React.ComponentProps<typeof AlertDialogContentPart>, \"children\"> & { children?: React.ReactNode size?: \"default\" | \"sm\" }"
         },
         {
           "component": "AlertDialogDescription",
-          "type": "React.ComponentProps<typeof AlertDialogPrimitive.Description>"
+          "type": "React.ComponentProps<typeof AlertDialogDescriptionPart>"
         },
         {
           "component": "AlertDialogFooter",
@@ -142,34 +139,18 @@
         },
         {
           "component": "AlertDialogOverlay",
-          "type": "AlertDialogPrimitive.Backdrop.Props"
-        },
-        {
-          "component": "AlertDialogPortal",
-          "type": "AlertDialogPrimitive.Portal.Props"
+          "type": "React.ComponentProps<typeof AlertDialogBackdropPart>"
         },
         {
           "component": "AlertDialogTitle",
-          "type": "React.ComponentProps<typeof AlertDialogPrimitive.Title>"
-        },
-        {
-          "component": "AlertDialogTrigger",
-          "type": "AlertDialogPrimitive.Trigger.Props"
+          "type": "React.ComponentProps<typeof AlertDialogTitlePart>"
         }
       ],
       "slots": [
-        "alert-dialog",
         "alert-dialog-action",
-        "alert-dialog-cancel",
-        "alert-dialog-content",
-        "alert-dialog-description",
         "alert-dialog-footer",
         "alert-dialog-header",
-        "alert-dialog-media",
-        "alert-dialog-overlay",
-        "alert-dialog-portal",
-        "alert-dialog-title",
-        "alert-dialog-trigger"
+        "alert-dialog-media"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -177,7 +158,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "9f7b9d9e043c50fbd966df38dc200c1fc417b9fae7445664513ad0130fbed6c9"
+      "contractHash": "88c57c56b017c91d95203fec0d901adc5a4351a407b5423b0bd3525219dde494"
     },
     {
       "entityId": "component.aspect-ratio",
@@ -214,7 +195,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/attachment.tsx"
       ],
-      "sourceHash": "56a5abb4ea1ef3feb768bf5ae4e323c230c51115fc8b543b3f090defdaee9fba",
+      "sourceHash": "b104bb683c2eb9202fc8115881fba88f10ce43cc5cbf50350a611d6351408618",
       "variantAxes": {
         "size": [
           "default",
@@ -290,7 +271,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "380c237dd13c9742e181d0bca4c573d9ed26fcbd67459d9f11e1af4934f441a8"
+      "contractHash": "cac44244ed11f8a26737258430e6240872e601a34bf3981b47758d190b03a0a3"
     },
     {
       "entityId": "component.avatar",
@@ -299,7 +280,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/avatar.tsx"
       ],
-      "sourceHash": "61fe87cc6207a6c8a954126d300d6fb3446af39963f3bf49d022c20084d56463",
+      "sourceHash": "b1578d0f7bba737ad2ae3a38f905a3c01f893527748a1cf487cdccbb8aa7a739",
       "variantAxes": {},
       "publicProperties": [
         "className",
@@ -308,7 +289,7 @@
       "propTypeExpressions": [
         {
           "component": "Avatar",
-          "type": "AvatarPrimitive.Root.Props & { size?: \"default\" | \"sm\" | \"lg\" }"
+          "type": "React.ComponentProps<typeof AvatarRoot> & { size?: \"default\" | \"sm\" | \"lg\" }"
         },
         {
           "component": "AvatarBadge",
@@ -316,7 +297,7 @@
         },
         {
           "component": "AvatarFallback",
-          "type": "AvatarPrimitive.Fallback.Props"
+          "type": "React.ComponentProps<typeof AvatarFallbackPart>"
         },
         {
           "component": "AvatarGroup",
@@ -328,16 +309,13 @@
         },
         {
           "component": "AvatarImage",
-          "type": "AvatarPrimitive.Image.Props"
+          "type": "React.ComponentProps<typeof AvatarImagePart>"
         }
       ],
       "slots": [
-        "avatar",
         "avatar-badge",
-        "avatar-fallback",
         "avatar-group",
-        "avatar-group-count",
-        "avatar-image"
+        "avatar-group-count"
       ],
       "requiredTokenRoles": [
         "semantic/fill",
@@ -346,7 +324,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "d4cee555b200f5f68c9e25fcc168e786b02287767915d8e963c9a29a42341ff5"
+      "contractHash": "36b2605bc4f74292f157514881323a0f4337867357a2b73310383c3ebb032857"
     },
     {
       "entityId": "component.badge",
@@ -355,7 +333,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/badge.tsx"
       ],
-      "sourceHash": "cf5b0ecfaa5a9abb376732d7abd1ab3b2b68440750832da1ffc86f6e9666fdeb",
+      "sourceHash": "fc517ade990184e08173948af8037cf3e76b14ed4e650fece730d986e6c30dcf",
       "variantAxes": {
         "variant": [
           "default",
@@ -385,7 +363,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "11af82727b968c8e9aaa1cb71e00f66225f66da95c6460170fc4eccf21acafa7"
+      "contractHash": "a59c6dd7807f2e88a7fabe058f62a172b879292e1242d881947dc9f548652fc1"
     },
     {
       "entityId": "component.breadcrumb",
@@ -394,7 +372,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/breadcrumb.tsx"
       ],
-      "sourceHash": "e11e419189fd22134291e65591a9ccd28d6d4b1f925a00886a4d528d29b911ae",
+      "sourceHash": "6cdbd7885c6274d95aae3ce4e148114a6e8b86292d4d2cfc578c239bcaf675ec",
       "variantAxes": {},
       "publicProperties": [
         "children",
@@ -443,7 +421,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "c28f7f8ed87f69b56fef9aede5d58daf264683f694678b84dbb429d41218d235"
+      "contractHash": "8607f0e3e05ae1524c98a57271d42c4b4602b873d7b6f4262187b4add66b2cfe"
     },
     {
       "entityId": "component.bubble",
@@ -452,7 +430,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/bubble.tsx"
       ],
-      "sourceHash": "6319c99f2b0dfdaee7197c802af07ceb7bb13c14496b6cfa7258cbdc8e4f5fb9",
+      "sourceHash": "d1106cf6527078cd892a0c25548450a2c25f4db79adda812b7055a0044d42c6b",
       "variantAxes": {
         "variant": [
           "default",
@@ -501,7 +479,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "d7f71bf9063a1c15b7137c4bb171540ff0aded88daeb0fbed1e0339d6481187f"
+      "contractHash": "5e999748e1de5a85537f7e0b2751cfb86344c136a0e5f0ad1d82dd40e97dc342"
     },
     {
       "entityId": "component.button",
@@ -510,7 +488,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/button.tsx"
       ],
-      "sourceHash": "e9277fc0706453c1fd851cff75f831bbe9a3a98c853da8a0ae3c06662222dfe6",
+      "sourceHash": "979e10154423c701c9ababf5e2f10e64ab14c883213c9ac284b99b9de51d8a41",
       "variantAxes": {
         "variant": [
           "default",
@@ -534,13 +512,16 @@
       "publicProperties": [
         "borderBeam",
         "className",
+        "nativeButton",
+        "onClick",
+        "render",
         "size",
         "variant"
       ],
       "propTypeExpressions": [
         {
           "component": "Button",
-          "type": "ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { borderBeam?: BorderBeamProp }"
+          "type": "ButtonProps"
         }
       ],
       "slots": [
@@ -574,7 +555,7 @@
         "State is Figma-only interaction evidence, not a React prop.",
         "Label maps to button children; Icon maps to composed icon content."
       ],
-      "contractHash": "3748671155e581b496e4b6519a9426e1542266f02a5eadd3528ed277254c3777"
+      "contractHash": "44cdbf15e1fc94e79b30b71d45ae4fe2e64333db29c5269235742a3b16f186e1"
     },
     {
       "entityId": "component.button-group",
@@ -583,7 +564,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/button-group.tsx"
       ],
-      "sourceHash": "c0e4cf38117664696b71885a404cadd5c27dc57438c4ac59bc96f9ee1547df28",
+      "sourceHash": "9bd807eeec317faac075fa2a8e6d1604c5a66e32734668f7adb1b69b14c5be61",
       "variantAxes": {
         "orientation": [
           "horizontal",
@@ -620,7 +601,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "e7ff97cb999d78d7e430daa73c225608184795fa1fc2354968c7e23f8928b6ff"
+      "contractHash": "29e30a7f621518ce7d3079a610355c27e82d22cb551c96bcd4658fb153935483"
     },
     {
       "entityId": "component.calendar",
@@ -842,21 +823,21 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/checkbox.tsx"
       ],
-      "sourceHash": "eb4a94e385e21d08a958293fd8f2fe59f1dd14670e0c0da7afb0c452e32b9e87",
+      "sourceHash": "b8e4e14f936c88ba02d1e7a97ed537b5c85ca1b848872168d59baea05e4c0234",
       "variantAxes": {},
       "publicProperties": [
-        "className"
+        "checked",
+        "className",
+        "indeterminate",
+        "onCheckedChange"
       ],
       "propTypeExpressions": [
         {
           "component": "Checkbox",
-          "type": "CheckboxPrimitive.Root.Props"
+          "type": "Omit< CheckboxPartProps, \"className\" | \"children\" | \"checked\" | \"defaultChecked\" | \"onCheckedChange\" > & { className?: string checked?: boolean defaultChecked?: boolean /** Shows the mixed state (`aria-checked=\"mixed\"`) for as long as it is set. */ indeterminate?: boolean onCheckedChange?: (checked: boolean, details: CheckboxChangeDetails) => void }"
         }
       ],
-      "slots": [
-        "checkbox",
-        "checkbox-indicator"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill",
         "semantic/stroke"
@@ -864,7 +845,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "5453367a9c36530373dd126dd5ef3e5ab37f63bae131ff3ef3678771ab124fb4"
+      "contractHash": "a06b0a59952587269767e05907bb9f742dad86a6eda8142dcba881ff256d0c8f"
     },
     {
       "entityId": "component.collapsible",
@@ -873,33 +854,23 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/collapsible.tsx"
       ],
-      "sourceHash": "2cea646b1bbc0647e541ada0c13b86abbbfd157d1fc0197b2b36098a93f83744",
+      "sourceHash": "6f50d1d21f8769bc7c410ef39800e493feb755d64c71e53a1985a9d8b363f626",
       "variantAxes": {},
-      "publicProperties": [],
+      "publicProperties": [
+        "className"
+      ],
       "propTypeExpressions": [
         {
           "component": "Collapsible",
-          "type": "CollapsiblePrimitive.Root.Props"
-        },
-        {
-          "component": "CollapsibleContent",
-          "type": "CollapsiblePrimitive.Panel.Props"
-        },
-        {
-          "component": "CollapsibleTrigger",
-          "type": "CollapsiblePrimitive.Trigger.Props"
+          "type": "React.ComponentProps<typeof CollapsiblePanelPart>"
         }
       ],
-      "slots": [
-        "collapsible",
-        "collapsible-content",
-        "collapsible-trigger"
-      ],
+      "slots": [],
       "requiredTokenRoles": [],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "2daec9e5a4b38d13135518a19d3e27427253e65f3f9f83904de672796ef429ad"
+      "contractHash": "5aff1fc210d965f5be2a13a2b7b276b2178ca303579514a00600722df70efab8"
     },
     {
       "entityId": "component.combobox",
@@ -908,7 +879,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/combobox.tsx"
       ],
-      "sourceHash": "0ad6fe10a376e761e95029ae7d82099b85c0b582830c3a294082cb1b55ebb07d",
+      "sourceHash": "9deee53310bd65cb27623fbba02cf034c70273b8e1d61767fdfe986a009ecbdc",
       "variantAxes": {},
       "publicProperties": [
         "align",
@@ -918,164 +889,66 @@
         "className",
         "disabled",
         "showClear",
-        "showRemove",
         "showTrigger",
         "side",
         "sideOffset"
       ],
       "propTypeExpressions": [
         {
-          "component": "ComboboxChip",
-          "type": "ComboboxPrimitive.Chip.Props & { showRemove?: boolean }"
-        },
-        {
           "component": "ComboboxChips",
-          "type": "React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> & ComboboxPrimitive.Chips.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxChipsPart>>"
         },
         {
           "component": "ComboboxChipsInput",
-          "type": "ComboboxPrimitive.Input.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxInputPart>>"
         },
         {
           "component": "ComboboxClear",
-          "type": "ComboboxPrimitive.Clear.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxClearPart>>"
         },
         {
           "component": "ComboboxCollection",
-          "type": "ComboboxPrimitive.Collection.Props"
+          "type": "{ // eslint-disable-next-line @typescript-eslint/no-explicit-any children: (item: any, index: number) => React.ReactNode }"
         },
         {
           "component": "ComboboxContent",
-          "type": "ComboboxPrimitive.Popup.Props & Pick< ComboboxPrimitive.Positioner.Props, \"side\" | \"align\" | \"sideOffset\" | \"alignOffset\" | \"anchor\" >"
+          "type": "Omit<WithClassName<ComboboxContentPartProps>, \"anchor\"> & { /** An element, selector, point or rect — or a ref from `useComboboxAnchor()`. */ anchor?: ComboboxContentPartProps[\"anchor\"] | React.RefObject<Element | null> }"
         },
         {
           "component": "ComboboxEmpty",
-          "type": "ComboboxPrimitive.Empty.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxEmptyPart>>"
         },
         {
           "component": "ComboboxGroup",
-          "type": "ComboboxPrimitive.Group.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxGroupPart>>"
         },
         {
           "component": "ComboboxInput",
-          "type": "ComboboxPrimitive.Input.Props & { showTrigger?: boolean showClear?: boolean }"
-        },
-        {
-          "component": "ComboboxItem",
-          "type": "ComboboxPrimitive.Item.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxInputPart>> & { children?: React.ReactNode showTrigger?: boolean showClear?: boolean }"
         },
         {
           "component": "ComboboxLabel",
-          "type": "ComboboxPrimitive.GroupLabel.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxGroupLabelPart>>"
         },
         {
           "component": "ComboboxList",
-          "type": "ComboboxPrimitive.List.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxListPart>>"
         },
         {
           "component": "ComboboxSeparator",
-          "type": "ComboboxPrimitive.Separator.Props"
+          "type": "WithClassName<React.ComponentProps<typeof ComboboxSeparatorPart>>"
         },
         {
           "component": "ComboboxTrigger",
-          "type": "ComboboxPrimitive.Trigger.Props"
+          "type": "Omit< WithClassName<React.ComponentProps<typeof ComboboxTriggerPart>>, \"children\" > & { children?: React.ReactNode }"
         },
         {
           "component": "ComboboxValue",
-          "type": "ComboboxPrimitive.Value.Props"
+          "type": "ComboboxValueProps & { // eslint-disable-next-line @typescript-eslint/no-explicit-any children?: React.ReactNode | ((value: any) => React.ReactNode) }"
         }
       ],
       "slots": [
-        "combobox-chip",
-        "combobox-chip-input",
-        "combobox-chip-remove",
-        "combobox-chips",
-        "combobox-clear",
-        "combobox-collection",
-        "combobox-content",
-        "combobox-empty",
-        "combobox-group",
-        "combobox-item",
-        "combobox-label",
-        "combobox-list",
-        "combobox-separator",
-        "combobox-trigger",
-        "combobox-value",
-        "input-group-button"
-      ],
-      "requiredTokenRoles": [
-        "semantic/fill",
-        "semantic/stroke"
-      ],
-      "designStateAxes": {},
-      "figmaProperties": {},
-      "notes": [],
-      "contractHash": "0e0572c0182a2a2e6e154bcbcd6f4693115e98758eb6de879618b8cf074bcd36"
-    },
-    {
-      "entityId": "component.command",
-      "name": "Command",
-      "maturity": "ready",
-      "sourceFiles": [
-        "packages/ui/src/components/ui/command.tsx"
-      ],
-      "sourceHash": "0fd02a44a4dea4bb0b4f3ecd4c8834f45fecbc784997e70a0c73ecbc70789456",
-      "variantAxes": {},
-      "publicProperties": [
-        "children",
-        "className",
-        "description",
-        "showCloseButton",
-        "title"
-      ],
-      "propTypeExpressions": [
-        {
-          "component": "Command",
-          "type": "React.ComponentProps<typeof CommandPrimitive>"
-        },
-        {
-          "component": "CommandDialog",
-          "type": "React.ComponentProps<typeof Dialog> & { title?: string description?: string className?: string showCloseButton?: boolean }"
-        },
-        {
-          "component": "CommandEmpty",
-          "type": "React.ComponentProps<typeof CommandPrimitive.Empty>"
-        },
-        {
-          "component": "CommandGroup",
-          "type": "React.ComponentProps<typeof CommandPrimitive.Group>"
-        },
-        {
-          "component": "CommandInput",
-          "type": "React.ComponentProps<typeof CommandPrimitive.Input>"
-        },
-        {
-          "component": "CommandItem",
-          "type": "React.ComponentProps<typeof CommandPrimitive.Item>"
-        },
-        {
-          "component": "CommandList",
-          "type": "React.ComponentProps<typeof CommandPrimitive.List>"
-        },
-        {
-          "component": "CommandSeparator",
-          "type": "React.ComponentProps<typeof CommandPrimitive.Separator>"
-        },
-        {
-          "component": "CommandShortcut",
-          "type": "React.ComponentProps<\"span\">"
-        }
-      ],
-      "slots": [
-        "command",
-        "command-empty",
-        "command-group",
-        "command-input",
-        "command-input-wrapper",
-        "command-item",
-        "command-list",
-        "command-separator",
-        "command-shortcut"
+        "combobox-input"
       ],
       "requiredTokenRoles": [
         "metric/control-height",
@@ -1085,7 +958,81 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "43f765f63eaf36e6015514c9d03cbbf749282b376f4285a2a0c3f4e934d6b8ca"
+      "contractHash": "94508a7d97523048b964871f72498bce9f30937cb4e8626a64b6567c47380bfb"
+    },
+    {
+      "entityId": "component.command",
+      "name": "Command",
+      "maturity": "ready",
+      "sourceFiles": [
+        "packages/ui/src/components/ui/command.tsx"
+      ],
+      "sourceHash": "0666ca4eaeb66fde4c0736ab0cfb58e1a343a56d4a6988d1871f255025b15c14",
+      "variantAxes": {},
+      "publicProperties": [
+        "children",
+        "className",
+        "description",
+        "filter",
+        "heading",
+        "keywords",
+        "onSelect",
+        "ref",
+        "shouldFilter",
+        "showCloseButton",
+        "title",
+        "value"
+      ],
+      "propTypeExpressions": [
+        {
+          "component": "Command",
+          "type": "WithClassName<React.ComponentProps<typeof CommandRoot>> & { /** @deprecated cmdk prop. Use `filter={false}` to keep every command. */ shouldFilter?: boolean }"
+        },
+        {
+          "component": "CommandDialog",
+          "type": "React.ComponentProps<typeof Dialog> & { title?: string description?: string className?: string showCloseButton?: boolean }"
+        },
+        {
+          "component": "CommandEmpty",
+          "type": "WithClassName<React.ComponentProps<typeof CommandEmptyPart>>"
+        },
+        {
+          "component": "CommandGroup",
+          "type": "Omit< WithClassName<React.ComponentProps<typeof CommandGroupPart>>, \"children\" > & { children?: React.ReactNode /** The group's heading. Renders UI SDK's `CommandGroupLabel`. */ heading?: React.ReactNode }"
+        },
+        {
+          "component": "CommandInput",
+          "type": "WithClassName<React.ComponentProps<typeof CommandInputPart>>"
+        },
+        {
+          "component": "CommandItem",
+          "type": "Omit< WithClassName<React.ComponentProps<typeof CommandItemPart>>, \"children\" | \"onSelect\" > & { children?: React.ReactNode /** * Runs when the command runs, with its `value` (as cmdk did), or its text * when it has no `value`. Return a Promise to mark the command pending. */ onSelect?: (value: string) => unknown }"
+        },
+        {
+          "component": "CommandList",
+          "type": "WithClassName<React.ComponentProps<typeof CommandListPart>>"
+        },
+        {
+          "component": "CommandSeparator",
+          "type": "WithClassName<React.ComponentProps<typeof CommandSeparatorPart>>"
+        },
+        {
+          "component": "CommandShortcut",
+          "type": "WithClassName<React.ComponentProps<typeof CommandShortcutPart>>"
+        }
+      ],
+      "slots": [
+        "command-input-wrapper"
+      ],
+      "requiredTokenRoles": [
+        "metric/control-height",
+        "semantic/fill",
+        "semantic/stroke"
+      ],
+      "designStateAxes": {},
+      "figmaProperties": {},
+      "notes": [],
+      "contractHash": "df5dfbc4b7ad69b9ebd051d6b0aa4202352d37983ac7b8b53bed1c835dfbca75"
     },
     {
       "entityId": "component.context-menu",
@@ -1094,59 +1041,48 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/context-menu.tsx"
       ],
-      "sourceHash": "a6c06257621aa4673a1d240745816dd4ca9187510a0e667faca090de76434b8b",
+      "sourceHash": "dfa708dabf0f58b9f747647bfc4b2c5c0f6a6e822d205b8a17827753dcd80881",
       "variantAxes": {},
       "publicProperties": [
-        "align",
-        "alignOffset",
-        "checked",
         "children",
         "className",
+        "closeOnClick",
+        "closeOnSelect",
         "inset",
+        "onClick",
+        "onSelect",
         "side",
-        "sideOffset",
+        "value",
         "variant"
       ],
       "propTypeExpressions": [
         {
           "component": "ContextMenu",
-          "type": "ContextMenuPrimitive.Root.Props"
+          "type": "{ children?: React.ReactNode }"
         },
         {
           "component": "ContextMenuCheckboxItem",
-          "type": "ContextMenuPrimitive.CheckboxItem.Props & { inset?: boolean }"
+          "type": "Omit< React.ComponentProps<typeof MenuCheckboxItemPart>, \"className\" | \"children\" | \"value\" > & { className?: string children?: React.ReactNode inset?: boolean /** Identifies the item in the menu's `onCheckedChange`. Generated when omitted. */ value?: string /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "ContextMenuContent",
-          "type": "ContextMenuPrimitive.Popup.Props & Pick< ContextMenuPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+          "type": "ContextMenuContentProps"
         },
         {
           "component": "ContextMenuGroup",
-          "type": "ContextMenuPrimitive.Group.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuGroupLabelPart>, \"className\"> & { className?: string inset?: boolean }"
         },
         {
           "component": "ContextMenuItem",
-          "type": "ContextMenuPrimitive.Item.Props & { inset?: boolean variant?: \"default\" | \"destructive\" }"
-        },
-        {
-          "component": "ContextMenuLabel",
-          "type": "ContextMenuPrimitive.GroupLabel.Props & { inset?: boolean }"
-        },
-        {
-          "component": "ContextMenuPortal",
-          "type": "ContextMenuPrimitive.Portal.Props"
-        },
-        {
-          "component": "ContextMenuRadioGroup",
-          "type": "ContextMenuPrimitive.RadioGroup.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuItemPart>, \"className\"> & { className?: string inset?: boolean variant?: \"default\" | \"destructive\" /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "ContextMenuRadioItem",
-          "type": "ContextMenuPrimitive.RadioItem.Props & { inset?: boolean }"
+          "type": "Omit< React.ComponentProps<typeof MenuRadioItemPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode inset?: boolean /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "ContextMenuSeparator",
-          "type": "ContextMenuPrimitive.Separator.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuSeparatorPart>, \"className\"> & { className?: string }"
         },
         {
           "component": "ContextMenuShortcut",
@@ -1154,37 +1090,19 @@
         },
         {
           "component": "ContextMenuSub",
-          "type": "ContextMenuPrimitive.SubmenuRoot.Props"
+          "type": "Omit< React.ComponentProps<typeof MenuSubTriggerPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode inset?: boolean }"
         },
         {
           "component": "ContextMenuSubContent",
-          "type": "React.ComponentProps<typeof ContextMenuContent>"
-        },
-        {
-          "component": "ContextMenuSubTrigger",
-          "type": "ContextMenuPrimitive.SubmenuTrigger.Props & { inset?: boolean }"
+          "type": "ContextMenuContentProps"
         },
         {
           "component": "ContextMenuTrigger",
-          "type": "ContextMenuPrimitive.Trigger.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuContextTriggerPart>, \"className\"> & { className?: string }"
         }
       ],
       "slots": [
-        "context-menu",
-        "context-menu-checkbox-item",
-        "context-menu-content",
-        "context-menu-group",
-        "context-menu-item",
-        "context-menu-label",
-        "context-menu-portal",
-        "context-menu-radio-group",
-        "context-menu-radio-item",
-        "context-menu-separator",
-        "context-menu-shortcut",
-        "context-menu-sub",
-        "context-menu-sub-content",
-        "context-menu-sub-trigger",
-        "context-menu-trigger"
+        "context-menu-shortcut"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -1192,7 +1110,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "3e5b523a47f22b3004f45e908c8781cd75fad1bd9ab44153614b9538b99b7321"
+      "contractHash": "9a71c9cbf6f54ded809f5800cc0a4df00c25f06f4b782db38ac7d84f84b2f9f7"
     },
     {
       "entityId": "component.dialog",
@@ -1201,7 +1119,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/dialog.tsx"
       ],
-      "sourceHash": "678f21cf0b23055cfb2682aa0561db50b79ad2e485abe522cb8a00b7cbbd0116",
+      "sourceHash": "fc8c9027f464cb35c120dd1d5912b630c0551ac527a0ee57d538993f064a0c9c",
       "variantAxes": {},
       "publicProperties": [
         "children",
@@ -1213,7 +1131,7 @@
       "propTypeExpressions": [
         {
           "component": "Dialog",
-          "type": "DialogPrimitive.Root.Props"
+          "type": "{ children?: React.ReactNode }"
         },
         {
           "component": "DialogBody",
@@ -1221,15 +1139,15 @@
         },
         {
           "component": "DialogClose",
-          "type": "DialogPrimitive.Close.Props"
+          "type": "React.ComponentProps<typeof DialogBackdropPart>"
         },
         {
           "component": "DialogContent",
-          "type": "DialogPrimitive.Popup.Props & { showCloseButton?: boolean /** Width ladder: xs confirms · sm messages · md forms · lg review · xl flows */ width?: keyof typeof dialogWidths /** auto sizes to content · tall/full fix the height — pair with <DialogBody> */ height?: keyof typeof dialogHeights }"
+          "type": "Omit<React.ComponentProps<typeof DialogContentPart>, \"children\"> & { children?: React.ReactNode showCloseButton?: boolean /** Width ladder: xs confirms · sm messages · md forms · lg review · xl flows */ width?: keyof typeof dialogWidths /** auto sizes to content · tall/full fix the height — pair with <DialogBody> */ height?: keyof typeof dialogHeights }"
         },
         {
           "component": "DialogDescription",
-          "type": "DialogPrimitive.Description.Props"
+          "type": "React.ComponentProps<typeof DialogDescriptionPart>"
         },
         {
           "component": "DialogFooter",
@@ -1240,34 +1158,14 @@
           "type": "React.ComponentProps<\"div\">"
         },
         {
-          "component": "DialogOverlay",
-          "type": "DialogPrimitive.Backdrop.Props"
-        },
-        {
-          "component": "DialogPortal",
-          "type": "DialogPrimitive.Portal.Props"
-        },
-        {
           "component": "DialogTitle",
-          "type": "DialogPrimitive.Title.Props"
-        },
-        {
-          "component": "DialogTrigger",
-          "type": "DialogPrimitive.Trigger.Props"
+          "type": "React.ComponentProps<typeof DialogTitlePart>"
         }
       ],
       "slots": [
-        "dialog",
         "dialog-body",
-        "dialog-close",
-        "dialog-content",
-        "dialog-description",
         "dialog-footer",
-        "dialog-header",
-        "dialog-overlay",
-        "dialog-portal",
-        "dialog-title",
-        "dialog-trigger"
+        "dialog-header"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -1275,7 +1173,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "f27b5f721e60addf08469acdf8efafd6c810388ba04c9be3f935aebb957888ce"
+      "contractHash": "06889b86c732d2bfcae56b42d5ae86990d5749b427def501a6239abad088a854"
     },
     {
       "entityId": "component.drawer",
@@ -1284,30 +1182,32 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/drawer.tsx"
       ],
-      "sourceHash": "e177fd4b9f27e3f7c4faa8efdffcd9d0c883cf71c5ea152cdfdd1c8f791e7ac7",
+      "sourceHash": "3e308f48644d4e86fdc149b87c7386679600785f227a33d903482510c3804c2e",
       "variantAxes": {},
       "publicProperties": [
+        "asChild",
         "children",
         "className",
-        "onKeyDown",
-        "ref"
+        "direction",
+        "shouldScaleBackground",
+        "side"
       ],
       "propTypeExpressions": [
         {
           "component": "Drawer",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Root>"
+          "type": "DrawerProps"
         },
         {
           "component": "DrawerClose",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Close>"
+          "type": "React.ComponentProps<typeof DrawerClosePart> & { /** Renders the single child element as the close button. Same as `render`. */ asChild?: boolean }"
         },
         {
           "component": "DrawerContent",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Content>"
+          "type": "Omit<React.ComponentProps<typeof DrawerContentPart>, \"children\"> & { children?: React.ReactNode }"
         },
         {
           "component": "DrawerDescription",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Description>"
+          "type": "React.ComponentProps<typeof DrawerDescriptionPart>"
         },
         {
           "component": "DrawerFooter",
@@ -1319,32 +1219,24 @@
         },
         {
           "component": "DrawerOverlay",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Overlay>"
+          "type": "React.ComponentProps<typeof DrawerBackdropPart>"
         },
         {
           "component": "DrawerPortal",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Portal>"
+          "type": "{ children?: React.ReactNode }"
         },
         {
           "component": "DrawerTitle",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Title>"
+          "type": "React.ComponentProps<typeof DrawerTitlePart>"
         },
         {
           "component": "DrawerTrigger",
-          "type": "React.ComponentProps<typeof DrawerPrimitive.Trigger>"
+          "type": "React.ComponentProps<typeof DrawerTriggerPart> & { /** Renders the single child element as the trigger. Same as `render`. */ asChild?: boolean }"
         }
       ],
       "slots": [
-        "drawer",
-        "drawer-close",
-        "drawer-content",
-        "drawer-description",
         "drawer-footer",
-        "drawer-header",
-        "drawer-overlay",
-        "drawer-portal",
-        "drawer-title",
-        "drawer-trigger"
+        "drawer-header"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -1352,7 +1244,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "65c5270685d428530ebcd4884bd75ec2daddd3ada8955bd720d0a0e093e7904d"
+      "contractHash": "fd0db5b39e004915dfe41037366afc7157795fb6787c0463b2b352baf5de1988"
     },
     {
       "entityId": "component.dropdown-menu",
@@ -1361,59 +1253,47 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/dropdown-menu.tsx"
       ],
-      "sourceHash": "69f827a38e1134c8e0f36256b5a80e593c7987afcd4b955d5edff1116c492f56",
+      "sourceHash": "1fba4ab1e0175fb22e6635aa575b1d067187a28cd16749b7e734d6df5963665d",
       "variantAxes": {},
       "publicProperties": [
         "align",
         "alignOffset",
-        "checked",
         "children",
         "className",
+        "closeOnClick",
+        "closeOnSelect",
         "inset",
+        "onClick",
+        "onSelect",
         "side",
         "sideOffset",
+        "value",
         "variant"
       ],
       "propTypeExpressions": [
         {
           "component": "DropdownMenu",
-          "type": "MenuPrimitive.Root.Props"
+          "type": "{ children?: React.ReactNode }"
         },
         {
           "component": "DropdownMenuCheckboxItem",
-          "type": "MenuPrimitive.CheckboxItem.Props & { inset?: boolean }"
-        },
-        {
-          "component": "DropdownMenuContent",
-          "type": "MenuPrimitive.Popup.Props & Pick< MenuPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+          "type": "Omit< React.ComponentProps<typeof MenuCheckboxItemPart>, \"className\" | \"children\" | \"value\" > & { className?: string children?: React.ReactNode inset?: boolean /** Identifies the item in the menu's `onCheckedChange`. Generated when omitted. */ value?: string /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "DropdownMenuGroup",
-          "type": "MenuPrimitive.Group.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuGroupLabelPart>, \"className\"> & { className?: string inset?: boolean }"
         },
         {
           "component": "DropdownMenuItem",
-          "type": "MenuPrimitive.Item.Props & { inset?: boolean variant?: \"default\" | \"destructive\" }"
-        },
-        {
-          "component": "DropdownMenuLabel",
-          "type": "MenuPrimitive.GroupLabel.Props & { inset?: boolean }"
-        },
-        {
-          "component": "DropdownMenuPortal",
-          "type": "MenuPrimitive.Portal.Props"
-        },
-        {
-          "component": "DropdownMenuRadioGroup",
-          "type": "MenuPrimitive.RadioGroup.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuItemPart>, \"className\"> & { className?: string inset?: boolean variant?: \"default\" | \"destructive\" /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "DropdownMenuRadioItem",
-          "type": "MenuPrimitive.RadioItem.Props & { inset?: boolean }"
+          "type": "Omit< React.ComponentProps<typeof MenuRadioItemPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode inset?: boolean /** @deprecated Base UI name; use `closeOnSelect`. */ closeOnClick?: boolean }"
         },
         {
           "component": "DropdownMenuSeparator",
-          "type": "MenuPrimitive.Separator.Props"
+          "type": "Omit<React.ComponentProps<typeof MenuSeparatorPart>, \"className\"> & { className?: string }"
         },
         {
           "component": "DropdownMenuShortcut",
@@ -1421,39 +1301,21 @@
         },
         {
           "component": "DropdownMenuSub",
-          "type": "MenuPrimitive.SubmenuRoot.Props"
+          "type": "Omit< React.ComponentProps<typeof MenuSubTriggerPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode inset?: boolean }"
         },
         {
           "component": "DropdownMenuSubContent",
-          "type": "React.ComponentProps<typeof DropdownMenuContent>"
-        },
-        {
-          "component": "DropdownMenuSubTrigger",
-          "type": "MenuPrimitive.SubmenuTrigger.Props & { inset?: boolean }"
+          "type": "Partial<React.ComponentProps<typeof DropdownMenuContent>>"
         },
         {
           "component": "DropdownMenuTrigger",
-          "type": "MenuPrimitive.Trigger.Props"
+          "type": "DropdownMenuContentProps"
         }
       ],
       "slots": [
-        "dropdown-menu",
-        "dropdown-menu-checkbox-item",
         "dropdown-menu-checkbox-item-indicator",
-        "dropdown-menu-content",
-        "dropdown-menu-group",
-        "dropdown-menu-item",
-        "dropdown-menu-label",
-        "dropdown-menu-portal",
-        "dropdown-menu-radio-group",
-        "dropdown-menu-radio-item",
         "dropdown-menu-radio-item-indicator",
-        "dropdown-menu-separator",
-        "dropdown-menu-shortcut",
-        "dropdown-menu-sub",
-        "dropdown-menu-sub-content",
-        "dropdown-menu-sub-trigger",
-        "dropdown-menu-trigger"
+        "dropdown-menu-shortcut"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -1461,7 +1323,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "73c139f00271600be03267d30526cff39c485916dfa8b1b98e69f19cf480fb1b"
+      "contractHash": "e033b6735a3bb022ff440d734a3aa1c2b6c009535757c4a3c115698da7f39768"
     },
     {
       "entityId": "component.empty",
@@ -1614,7 +1476,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/form.tsx"
       ],
-      "sourceHash": "0d3911715e6ce168da5433450ea0296e4fdc08cd7bb497ede76b4568275fa654",
+      "sourceHash": "9b3199330180546c339b50bc961a586be697fff349bbcf279ad4a682dc885f84",
       "variantAxes": {},
       "publicProperties": [
         "children",
@@ -1653,7 +1515,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "f91122b6ee32ab9ece56386f722b89b541f12dec007b4771a7d4cf89198fca16"
+      "contractHash": "d5feb98157ceb0e04d56e82763bffa8c23be99554d3fd4ee5f0c222f3dc06c11"
     },
     {
       "entityId": "component.hover-card",
@@ -1662,7 +1524,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/hover-card.tsx"
       ],
-      "sourceHash": "a93e879ee32de0e13f484e09c0a2c5bc0669e72d09ab3bcc132937ce2ee06057",
+      "sourceHash": "82ef300e994993386ef9352a3eb8a31294729ab3220bd93b869733f8d57b8e39",
       "variantAxes": {},
       "publicProperties": [
         "align",
@@ -1674,30 +1536,17 @@
       "propTypeExpressions": [
         {
           "component": "HoverCard",
-          "type": "PreviewCardPrimitive.Root.Props"
-        },
-        {
-          "component": "HoverCardContent",
-          "type": "PreviewCardPrimitive.Popup.Props & Pick< PreviewCardPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
-        },
-        {
-          "component": "HoverCardTrigger",
-          "type": "PreviewCardPrimitive.Trigger.Props"
+          "type": "Omit<HoverCardContentPartProps, \"side\"> & { side?: HoverCardSide }"
         }
       ],
-      "slots": [
-        "hover-card",
-        "hover-card-content",
-        "hover-card-portal",
-        "hover-card-trigger"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill"
       ],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "523e6c01ad1172335e4e35787421579a41f4fd6ea4d1da104306d44eb2377a4a"
+      "contractHash": "4fde2313f766d0377da025c1425ed98cbe0a3862f91cfc2bfc9a0ac6d409b598"
     },
     {
       "entityId": "component.input",
@@ -1706,12 +1555,14 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/input.tsx"
       ],
-      "sourceHash": "a0b750236acfe21184d39286a8841291923342de7377d2b661b82e827aedbaf6",
+      "sourceHash": "a048183159094d725be4bc2c024f33cd202caa33184a34cdb445771bfbc0ef0a",
       "variantAxes": {},
       "publicProperties": [
         "borderBeam",
         "className",
-        "type"
+        "defaultValue",
+        "type",
+        "value"
       ],
       "propTypeExpressions": [
         {
@@ -1739,7 +1590,7 @@
       "notes": [
         "State is Figma-only interaction evidence, not a React prop."
       ],
-      "contractHash": "a940903b890dc7bb0ff8b41d35b0e1a666d481c9a170485c77175709532540ac"
+      "contractHash": "e87862f466bb93264463e19b53f2a8eb17c931773e06de1768ddad4c426e5e61"
     },
     {
       "entityId": "component.input-otp",
@@ -1794,7 +1645,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/item.tsx"
       ],
-      "sourceHash": "3b1d21bbcd279a1d28573a9b38be1c850dfbc666ccd11b0fa305475c39039402",
+      "sourceHash": "c656f771b3c67f7c3a0905e8abac62fd2f65a0fbcccb37109923650e242bf8eb",
       "variantAxes": {
         "variant": [
           "default",
@@ -1873,7 +1724,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "7d21e728e4b1ce536efd81df25a54a4d25e58927ed14ed42f52098d6e7ffc10c"
+      "contractHash": "9338702f827773a6058c15ff67a9b6055303a0fb305a454a91ecb1f19eea2df1"
     },
     {
       "entityId": "component.kbd",
@@ -1943,7 +1794,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/marker.tsx"
       ],
-      "sourceHash": "65241a8aa25b48b9c4e2958fd820751109560030c78028fae2fdfd0d3945b9d4",
+      "sourceHash": "a9db384c68a724a935bfd3f6093f97916202822f84f9699a5f3453c7f0124d3d",
       "variantAxes": {
         "variant": [
           "border",
@@ -1980,7 +1831,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "6262df95cf89fd26f2465a605f131e3c8f8bc6caed2c986a63a0072e9bb032c0"
+      "contractHash": "9b7e28065d6d3cbe56189d330e98d8a3f55329715d36580ead92d1a12212d007"
     },
     {
       "entityId": "component.menubar",
@@ -1989,26 +1840,26 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/menubar.tsx"
       ],
-      "sourceHash": "edd336b2af368a5a620db6c30a61ebbffaaae35b28178d5b85645a27e163570f",
+      "sourceHash": "a0b746d193656eb3aa474d62a1fdabce6263029de0e3fdbce961363839e676b5",
       "variantAxes": {},
       "publicProperties": [
         "align",
         "alignOffset",
-        "checked",
         "children",
         "className",
         "inset",
         "sideOffset",
+        "value",
         "variant"
       ],
       "propTypeExpressions": [
         {
           "component": "Menubar",
-          "type": "MenubarPrimitive.Props"
+          "type": "Omit<React.ComponentProps<typeof MenubarRoot>, \"className\"> & { className?: string }"
         },
         {
           "component": "MenubarCheckboxItem",
-          "type": "MenuPrimitive.CheckboxItem.Props & { inset?: boolean }"
+          "type": "Omit< React.ComponentProps<typeof MenuCheckboxItemPart>, \"className\" | \"children\" | \"value\" > & { className?: string children?: React.ReactNode inset?: boolean /** Identifies the item in the menu's `onCheckedChange`. Generated when omitted. */ value?: string }"
         },
         {
           "component": "MenubarContent",
@@ -2040,7 +1891,7 @@
         },
         {
           "component": "MenubarRadioItem",
-          "type": "MenuPrimitive.RadioItem.Props & { inset?: boolean }"
+          "type": "Omit< React.ComponentProps<typeof MenuRadioItemPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode inset?: boolean }"
         },
         {
           "component": "MenubarSeparator",
@@ -2068,22 +1919,7 @@
         }
       ],
       "slots": [
-        "menubar",
-        "menubar-checkbox-item",
-        "menubar-content",
-        "menubar-group",
-        "menubar-item",
-        "menubar-label",
-        "menubar-menu",
-        "menubar-portal",
-        "menubar-radio-group",
-        "menubar-radio-item",
-        "menubar-separator",
-        "menubar-shortcut",
-        "menubar-sub",
-        "menubar-sub-content",
-        "menubar-sub-trigger",
-        "menubar-trigger"
+        "menubar-shortcut"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -2091,7 +1927,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "32e639b6f07c6d48ba7077912ec194f9f82eb9ab34b7b1b5610d160b54a5f22a"
+      "contractHash": "66a4b217abd2da5e95e6902b8f2d004605847d27ac9a35eb95817749c8ed24b1"
     },
     {
       "entityId": "component.message",
@@ -2256,66 +2092,60 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/navigation-menu.tsx"
       ],
-      "sourceHash": "569af25f9b753da866de152dd52e6b62627063bdb2bd237c7c86380913fca60c",
+      "sourceHash": "3ec7e8aae470c52fabdd1b6f56b5510775adce168617b7bfe145ccac9afdc152",
       "variantAxes": {},
       "publicProperties": [
+        "active",
         "align",
         "alignOffset",
         "children",
         "className",
+        "current",
         "side",
         "sideOffset"
       ],
       "propTypeExpressions": [
         {
           "component": "NavigationMenu",
-          "type": "NavigationMenuPrimitive.Root.Props & Pick<NavigationMenuPrimitive.Positioner.Props, \"align\">"
+          "type": "Omit< React.ComponentProps<typeof NavigationMenuRoot>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode align?: ViewportProps[\"align\"] }"
         },
         {
           "component": "NavigationMenuContent",
-          "type": "NavigationMenuPrimitive.Content.Props"
+          "type": "Omit<React.ComponentProps<typeof NavigationMenuContentPart>, \"className\"> & { className?: string }"
         },
         {
           "component": "NavigationMenuIndicator",
-          "type": "React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>"
+          "type": "Omit< React.ComponentProps<typeof NavigationMenuIndicatorPart>, \"className\" | \"children\" > & { className?: string }"
         },
         {
           "component": "NavigationMenuItem",
-          "type": "React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>"
+          "type": "Omit<React.ComponentProps<typeof NavigationMenuItemPart>, \"className\"> & { className?: string }"
         },
         {
           "component": "NavigationMenuLink",
-          "type": "NavigationMenuPrimitive.Link.Props"
+          "type": "Omit<React.ComponentProps<typeof NavigationMenuLinkPart>, \"className\"> & { className?: string /** @deprecated Base UI name; use `current`. */ active?: boolean }"
         },
         {
           "component": "NavigationMenuList",
-          "type": "React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>"
+          "type": "Omit<React.ComponentProps<typeof NavigationMenuListPart>, \"className\"> & { className?: string }"
         },
         {
           "component": "NavigationMenuPositioner",
-          "type": "NavigationMenuPrimitive.Positioner.Props"
+          "type": "ViewportProps"
         },
         {
           "component": "NavigationMenuTrigger",
-          "type": "NavigationMenuPrimitive.Trigger.Props"
+          "type": "Omit< React.ComponentProps<typeof NavigationMenuTriggerPart>, \"className\" | \"children\" > & { className?: string children?: React.ReactNode }"
         }
       ],
-      "slots": [
-        "navigation-menu",
-        "navigation-menu-content",
-        "navigation-menu-indicator",
-        "navigation-menu-item",
-        "navigation-menu-link",
-        "navigation-menu-list",
-        "navigation-menu-trigger"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill"
       ],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "47e9e9ad35404ec49691ff3cadff8113aa9f8c3bfac067ac032b11d2173c4ab7"
+      "contractHash": "fc28568069e230fd534c734e3e3e5f0dd972607918c1b4978c7e9248b9bf3305"
     },
     {
       "entityId": "component.page-header",
@@ -2499,7 +2329,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/popover.tsx"
       ],
-      "sourceHash": "0f337a1714ded5f9db8df10e3cb07ccf64db64481bccbe2edb78f42e0cacb308",
+      "sourceHash": "6246a877d1ba6dff9479d3685a6aeb122602610582e0c02cb9281acc4f7993c7",
       "variantAxes": {},
       "publicProperties": [
         "align",
@@ -2511,15 +2341,11 @@
       "propTypeExpressions": [
         {
           "component": "Popover",
-          "type": "PopoverPrimitive.Root.Props"
-        },
-        {
-          "component": "PopoverContent",
-          "type": "PopoverPrimitive.Popup.Props & Pick< PopoverPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+          "type": "Omit<PopoverContentPartProps, \"side\"> & { side?: PopoverSide }"
         },
         {
           "component": "PopoverDescription",
-          "type": "PopoverPrimitive.Description.Props"
+          "type": "React.ComponentProps<typeof PopoverDescriptionPart>"
         },
         {
           "component": "PopoverHeader",
@@ -2527,20 +2353,11 @@
         },
         {
           "component": "PopoverTitle",
-          "type": "PopoverPrimitive.Title.Props"
-        },
-        {
-          "component": "PopoverTrigger",
-          "type": "PopoverPrimitive.Trigger.Props"
+          "type": "React.ComponentProps<typeof PopoverTitlePart>"
         }
       ],
       "slots": [
-        "popover",
-        "popover-content",
-        "popover-description",
-        "popover-header",
-        "popover-title",
-        "popover-trigger"
+        "popover-header"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -2548,7 +2365,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "18f79399d08a60c932412ff6116df3c4f11fb8c9682b8a3e653286db00b68b0c"
+      "contractHash": "c9e15d22638a918180fcfbb41b3535e0f8b5220b201503373ac0037cb7c0b36e"
     },
     {
       "entityId": "component.progress",
@@ -2557,49 +2374,42 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/progress.tsx"
       ],
-      "sourceHash": "c289167e203d944b500779b66f910508f0f5fe1f506fe17d7741d9bad0770957",
+      "sourceHash": "2630661e3cd258065f3bf400613fc900c7b3848cc6ab715d57e6b379248c04f6",
       "variantAxes": {},
       "publicProperties": [
         "children",
-        "className",
-        "value"
+        "className"
       ],
       "propTypeExpressions": [
         {
           "component": "Progress",
-          "type": "ProgressPrimitive.Root.Props"
+          "type": "Omit<WithClassName<typeof ProgressPart>, \"children\"> & { children?: React.ReactNode }"
         },
         {
           "component": "ProgressIndicator",
-          "type": "ProgressPrimitive.Indicator.Props"
+          "type": "WithClassName<typeof ProgressIndicatorPart>"
         },
         {
           "component": "ProgressLabel",
-          "type": "ProgressPrimitive.Label.Props"
+          "type": "WithClassName<typeof ProgressLabelPart>"
         },
         {
           "component": "ProgressTrack",
-          "type": "ProgressPrimitive.Track.Props"
+          "type": "WithClassName<typeof ProgressTrackPart>"
         },
         {
           "component": "ProgressValue",
-          "type": "ProgressPrimitive.Value.Props"
+          "type": "WithClassName<typeof ProgressValuePart>"
         }
       ],
-      "slots": [
-        "progress",
-        "progress-indicator",
-        "progress-label",
-        "progress-track",
-        "progress-value"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill"
       ],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "53ab9919165be267a7a8f6dbfa2b58b2c96932b75efe2f65017e47f14072377b"
+      "contractHash": "ac0e697743a3e878733d54dc90760047b642aabbeb7736470e1323735b9ee4e1"
     },
     {
       "entityId": "component.radio-group",
@@ -2608,26 +2418,18 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/radio-group.tsx"
       ],
-      "sourceHash": "85b8d11aa30dd39a2b8d56912a1b792b316fd07eb21aee580de5877cceb9369c",
+      "sourceHash": "736b31ee9397a19e95dafeb809fedbe972ed031bb3cdf354690cf3dc37a9bd5e",
       "variantAxes": {},
       "publicProperties": [
         "className"
       ],
       "propTypeExpressions": [
         {
-          "component": "RadioGroup",
-          "type": "RadioGroupPrimitive.Props"
-        },
-        {
           "component": "RadioGroupItem",
-          "type": "RadioPrimitive.Root.Props"
+          "type": "Omit<React.ComponentProps<typeof RadioPart>, \"className\" | \"children\"> & { className?: string }"
         }
       ],
-      "slots": [
-        "radio-group",
-        "radio-group-indicator",
-        "radio-group-item"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill",
         "semantic/stroke"
@@ -2635,7 +2437,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "8012c5dcae49ef281ec9855d86bfe59351ceb81e99d16a4ecf05086278a1bda8"
+      "contractHash": "80138ea359da55564191cec1b6e3b92ceb5fac93205b92f69474ed84cc861c48"
     },
     {
       "entityId": "component.resizable",
@@ -2645,9 +2447,10 @@
         "packages/ui/src/components/ui/scroll-area.tsx",
         "packages/ui/src/components/ui/resizable.tsx"
       ],
-      "sourceHash": "ff541be866754d6387e99055c334021b5e149fd287991c2f7cd9c8a6aad31761",
+      "sourceHash": "d5c80c2e905cca927f3debcb0df9bdaf3b429676bb34fd46f5704bf4dc501667",
       "variantAxes": {},
       "publicProperties": [
+        "as",
         "children",
         "className",
         "orientation",
@@ -2668,27 +2471,23 @@
         },
         {
           "component": "ScrollArea",
-          "type": "ScrollAreaPrimitive.Root.Props"
+          "type": "Omit<React.ComponentProps<typeof ScrollAreaRoot>, \"children\"> & { children?: React.ReactNode }"
         },
         {
           "component": "ScrollBar",
-          "type": "ScrollAreaPrimitive.Scrollbar.Props"
+          "type": "React.ComponentProps<typeof ScrollAreaScrollbarPart>"
         }
       ],
       "slots": [
         "resizable-handle",
         "resizable-panel",
-        "resizable-panel-group",
-        "scroll-area",
-        "scroll-area-scrollbar",
-        "scroll-area-thumb",
-        "scroll-area-viewport"
+        "resizable-panel-group"
       ],
       "requiredTokenRoles": [],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "dfbb979c85aff1feb3cc77ed3c1b71202aa0c6090ee1b742627bb493bfa177ab"
+      "contractHash": "25af2fc89e806fed35384ad932c4cf3481fbab6316daf95c3138201b126538f7"
     },
     {
       "entityId": "component.scroll-area",
@@ -2698,9 +2497,10 @@
         "packages/ui/src/components/ui/scroll-area.tsx",
         "packages/ui/src/components/ui/resizable.tsx"
       ],
-      "sourceHash": "ff541be866754d6387e99055c334021b5e149fd287991c2f7cd9c8a6aad31761",
+      "sourceHash": "d5c80c2e905cca927f3debcb0df9bdaf3b429676bb34fd46f5704bf4dc501667",
       "variantAxes": {},
       "publicProperties": [
+        "as",
         "children",
         "className",
         "orientation",
@@ -2721,27 +2521,23 @@
         },
         {
           "component": "ScrollArea",
-          "type": "ScrollAreaPrimitive.Root.Props"
+          "type": "Omit<React.ComponentProps<typeof ScrollAreaRoot>, \"children\"> & { children?: React.ReactNode }"
         },
         {
           "component": "ScrollBar",
-          "type": "ScrollAreaPrimitive.Scrollbar.Props"
+          "type": "React.ComponentProps<typeof ScrollAreaScrollbarPart>"
         }
       ],
       "slots": [
         "resizable-handle",
         "resizable-panel",
-        "resizable-panel-group",
-        "scroll-area",
-        "scroll-area-scrollbar",
-        "scroll-area-thumb",
-        "scroll-area-viewport"
+        "resizable-panel-group"
       ],
       "requiredTokenRoles": [],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "6c8b257c0a39f417cf6328447911acd5f61ee29b3b5084006e907d1adabc66cb"
+      "contractHash": "1837694980b2a74acbb410b3cfcf4ac8bbdac7fc10d4b1a3d656590cdf5a3895"
     },
     {
       "entityId": "component.select",
@@ -2750,7 +2546,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/select.tsx"
       ],
-      "sourceHash": "cbb2bc8206013619bb53f18892e148d059efb1903b27dbe5d453edd4486fcbb4",
+      "sourceHash": "df73e54d71e54a0639128f2172caec375f154bc413ff65db944ed04dbf8df418",
       "variantAxes": {},
       "publicProperties": [
         "align",
@@ -2758,59 +2554,42 @@
         "alignOffset",
         "children",
         "className",
+        "items",
         "side",
         "sideOffset",
         "size"
       ],
       "propTypeExpressions": [
         {
+          "component": "Select",
+          "type": "SelectExtras & { items?: ListData<unknown> | SelectItemsRecord [option: string]: unknown }"
+        },
+        {
           "component": "SelectContent",
-          "type": "SelectPrimitive.Popup.Props & Pick< SelectPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"alignItemWithTrigger\" >"
+          "type": "WithClassName<React.ComponentProps<typeof SelectContentPart>>"
         },
         {
           "component": "SelectGroup",
-          "type": "SelectPrimitive.Group.Props"
-        },
-        {
-          "component": "SelectItem",
-          "type": "SelectPrimitive.Item.Props"
+          "type": "WithClassName<React.ComponentProps<typeof SelectGroupPart>>"
         },
         {
           "component": "SelectLabel",
-          "type": "SelectPrimitive.GroupLabel.Props"
-        },
-        {
-          "component": "SelectScrollDownButton",
-          "type": "React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>"
-        },
-        {
-          "component": "SelectScrollUpButton",
-          "type": "React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>"
+          "type": "WithClassName<React.ComponentProps<typeof SelectGroupLabelPart>>"
         },
         {
           "component": "SelectSeparator",
-          "type": "SelectPrimitive.Separator.Props"
+          "type": "WithClassName<React.ComponentProps<typeof SelectSeparatorPart>>"
         },
         {
           "component": "SelectTrigger",
-          "type": "SelectPrimitive.Trigger.Props & { size?: \"sm\" | \"default\" }"
+          "type": "Omit< WithClassName<React.ComponentProps<typeof SelectTriggerPart>>, \"children\" > & { children?: React.ReactNode size?: \"sm\" | \"default\" }"
         },
         {
           "component": "SelectValue",
-          "type": "SelectPrimitive.Value.Props"
+          "type": "WithClassName<React.ComponentProps<typeof SelectValuePart>>"
         }
       ],
-      "slots": [
-        "select-content",
-        "select-group",
-        "select-item",
-        "select-label",
-        "select-scroll-down-button",
-        "select-scroll-up-button",
-        "select-separator",
-        "select-trigger",
-        "select-value"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "metric/control-height",
         "radius/control",
@@ -2821,7 +2600,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "58ecd781264af6fa109090fdeb0e31474b66ca17ebf8acc14574cd37adfdd21c"
+      "contractHash": "5fdabe7ab6f84c6c6388c9be68b091896eef9161bf983a26107be2fd6e03f445"
     },
     {
       "entityId": "component.separator",
@@ -2830,7 +2609,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/separator.tsx"
       ],
-      "sourceHash": "a6bf89b8c0069dedaf6c09fe0422b15528a952c486724ef8320d9cfc1f0efbc1",
+      "sourceHash": "9bb324306611cb24cfd4c046641cacfb8e2f36e97afe5bdd297aeea0af496134",
       "variantAxes": {},
       "publicProperties": [
         "className",
@@ -2839,7 +2618,7 @@
       "propTypeExpressions": [
         {
           "component": "Separator",
-          "type": "SeparatorPrimitive.Props"
+          "type": "React.ComponentProps<typeof SeparatorPart>"
         }
       ],
       "slots": [
@@ -2849,7 +2628,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "c77be2a34b326cba51f003a435b43c2d779b7ec7e7235d78f102edfd1d9c0d6e"
+      "contractHash": "2789fdeeec543ddb4ab07ca05777fa86ee52faa085260b93b636eaf10d580730"
     },
     {
       "entityId": "component.sheet",
@@ -2858,7 +2637,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/sheet.tsx"
       ],
-      "sourceHash": "4cff103f36133d9f866c73613118d92ba6e86292daaf3a80a8bb69090246fb5e",
+      "sourceHash": "027612e36f554249f3a355c3ba07066ae7f95cd6182972d12971296e73e1299d",
       "variantAxes": {},
       "publicProperties": [
         "children",
@@ -2869,19 +2648,15 @@
       "propTypeExpressions": [
         {
           "component": "Sheet",
-          "type": "SheetPrimitive.Root.Props"
-        },
-        {
-          "component": "SheetClose",
-          "type": "SheetPrimitive.Close.Props"
+          "type": "React.ComponentProps<typeof SheetBackdropPart>"
         },
         {
           "component": "SheetContent",
-          "type": "SheetPrimitive.Popup.Props & { side?: \"top\" | \"right\" | \"bottom\" | \"left\" showCloseButton?: boolean }"
+          "type": "Omit<React.ComponentProps<typeof SheetContentPart>, \"children\"> & { children?: React.ReactNode side?: \"top\" | \"right\" | \"bottom\" | \"left\" showCloseButton?: boolean }"
         },
         {
           "component": "SheetDescription",
-          "type": "SheetPrimitive.Description.Props"
+          "type": "React.ComponentProps<typeof SheetDescriptionPart>"
         },
         {
           "component": "SheetFooter",
@@ -2892,33 +2667,13 @@
           "type": "React.ComponentProps<\"div\">"
         },
         {
-          "component": "SheetOverlay",
-          "type": "SheetPrimitive.Backdrop.Props"
-        },
-        {
-          "component": "SheetPortal",
-          "type": "SheetPrimitive.Portal.Props"
-        },
-        {
           "component": "SheetTitle",
-          "type": "SheetPrimitive.Title.Props"
-        },
-        {
-          "component": "SheetTrigger",
-          "type": "SheetPrimitive.Trigger.Props"
+          "type": "React.ComponentProps<typeof SheetTitlePart>"
         }
       ],
       "slots": [
-        "sheet",
-        "sheet-close",
-        "sheet-content",
-        "sheet-description",
         "sheet-footer",
-        "sheet-header",
-        "sheet-overlay",
-        "sheet-portal",
-        "sheet-title",
-        "sheet-trigger"
+        "sheet-header"
       ],
       "requiredTokenRoles": [
         "semantic/fill"
@@ -2926,7 +2681,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "e5eca27f50e283bb41c571242c2f1d3ace447d304338fd7e029a8ca38417c7f4"
+      "contractHash": "b22c83d937dde7e8c509b5cccfaf388013c836d1a9a1e6aaf66b9457ede156d6"
     },
     {
       "entityId": "component.sidebar",
@@ -2935,7 +2690,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/sidebar.tsx"
       ],
-      "sourceHash": "f4bedff8242954a819c1018f36b474b9f26575f7ed090ec83c5e9257d3e2c38e",
+      "sourceHash": "2e9e6c1d33eb4f532ffcde4b55d222b74a0bd0e7e9e9e4442fc3a29d6effc78e",
       "variantAxes": {
         "variant": [
           "default",
@@ -3092,7 +2847,7 @@
         "State is Figma-only interaction evidence, not a React prop.",
         "The Figma family represents the connected-square rail anatomy; floating and inset variants (radius/floating, radius/surface) and runtime-only slots (rail, trigger, inset, input, badges, skeletons, subs) are not represented and are validated in the portal runtime proof."
       ],
-      "contractHash": "9826e7ff4910b9c4c34a702f18203b6deeed2d765e2846c814126a452fef0658"
+      "contractHash": "775e7c90b6b577388c1769dc378004019b136c8da56547ea87a3766f3f83ce6d"
     },
     {
       "entityId": "component.skeleton",
@@ -3130,34 +2885,31 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/slider.tsx"
       ],
-      "sourceHash": "fb3297473eb671ac9d94bd2dd298f1d4564725d65e3e53c5931637d90386dd97",
+      "sourceHash": "c0428bdbe13ef3eae708d45905d93d92356f594a35ea88ed5f3a429917ad39bc",
       "variantAxes": {},
       "publicProperties": [
         "className",
         "defaultValue",
         "max",
         "min",
+        "onValueCommit",
+        "onValueCommitted",
         "value"
       ],
       "propTypeExpressions": [
         {
           "component": "Slider",
-          "type": "SliderPrimitive.Root.Props"
+          "type": "Omit<SliderPartProps, \"className\" | \"children\"> & { className?: string /** @deprecated Renamed by UI SDK: use `onValueCommit`. */ onValueCommitted?: SliderPartProps[\"onValueCommit\"] }"
         }
       ],
-      "slots": [
-        "slider",
-        "slider-range",
-        "slider-thumb",
-        "slider-track"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill"
       ],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "5e59b14918349f4623af7a99364917e4406bcd66498cad177cf2a88f67924948"
+      "contractHash": "2aef3353bba2fee0e347ad0dc892e17c90225dde2c73e5fd50148b7c6c288014"
     },
     {
       "entityId": "component.sonner",
@@ -3258,7 +3010,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/switch.tsx"
       ],
-      "sourceHash": "f7608ac4162332f46eeb73e49ac69d14eba426d58f4b949532c7546a5b5c7fac",
+      "sourceHash": "ef8138062a4f857cd084f217a3e033646f7e5a50e3492349f8c4b9574eb2202d",
       "variantAxes": {},
       "publicProperties": [
         "className",
@@ -3267,13 +3019,10 @@
       "propTypeExpressions": [
         {
           "component": "Switch",
-          "type": "SwitchPrimitive.Root.Props & { size?: \"sm\" | \"default\" }"
+          "type": "Omit<React.ComponentProps<typeof SwitchPart>, \"className\" | \"children\"> & { className?: string size?: \"sm\" | \"default\" }"
         }
       ],
-      "slots": [
-        "switch",
-        "switch-thumb"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "semantic/fill",
         "semantic/stroke"
@@ -3281,7 +3030,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "db4e4e5bfa5eb7befda3351abe186709a3527dd730e1c530e7456970f2075321"
+      "contractHash": "f4a108296a7881d7dfaa314262bb02a6da784f8fec5dfac131c9855ec568ba3f"
     },
     {
       "entityId": "component.table",
@@ -3356,7 +3105,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/tabs.tsx"
       ],
-      "sourceHash": "1aa1ed60e5405439351e28307648f4799e2abfd67602752fc37d85d61b2cebd7",
+      "sourceHash": "481953a8b0e05c9397552a952b5e1a3a632f35af7639e64e4f39f7571ec097a3",
       "variantAxes": {
         "variant": [
           "folder",
@@ -3388,28 +3137,24 @@
         },
         {
           "component": "Tabs",
-          "type": "TabsPrimitive.Root.Props"
+          "type": "React.ComponentProps<typeof TabsRoot>"
         },
         {
           "component": "TabsContent",
-          "type": "TabsPrimitive.Panel.Props"
+          "type": "React.ComponentProps<typeof TabsPanelPart>"
         },
         {
           "component": "TabsList",
-          "type": "TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>"
+          "type": "React.ComponentProps<typeof TabsListPart> & VariantProps<typeof tabsListVariants> & { /** @deprecated Ignored: UI SDK sets this on the root. Arrow keys select by default; pass `activation=\"manual\"` to `<Tabs>` to turn that off. */ activateOnFocus?: boolean }"
         },
         {
           "component": "TabsTrigger",
-          "type": "TabsPrimitive.Tab.Props"
+          "type": "React.ComponentProps<typeof TabsTabPart>"
         }
       ],
       "slots": [
         "tab-count",
-        "tab-dot",
-        "tabs",
-        "tabs-content",
-        "tabs-list",
-        "tabs-trigger"
+        "tab-dot"
       ],
       "requiredTokenRoles": [
         "metric/control-height",
@@ -3419,7 +3164,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "6cb4c6c414df9a85b01b5001f2dcc200c897b6ef00252ee24c97d20d2d02741f"
+      "contractHash": "f21f012a4b694792d89307ef658d21af9dbb8df8ac8a3714014a20925c0c7708"
     },
     {
       "entityId": "component.textarea",
@@ -3458,7 +3203,7 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/toggle.tsx"
       ],
-      "sourceHash": "1ae2f889f9814428cefdcd3eb92e1f28260cbaffe928539718480708c7cbcddb",
+      "sourceHash": "790224ab6e6365d6f7f89eb1848347318496b694db62a57b3c114b735a296eb7",
       "variantAxes": {
         "variant": [
           "default",
@@ -3479,7 +3224,7 @@
       "propTypeExpressions": [
         {
           "component": "Toggle",
-          "type": "TogglePrimitive.Props & VariantProps<typeof toggleVariants>"
+          "type": "Omit<React.ComponentProps<typeof TogglePart>, \"className\"> & { className?: string } & VariantProps<typeof toggleVariants>"
         }
       ],
       "slots": [
@@ -3493,7 +3238,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "4cf1c2646ad422946e7851ebd3c61104f5a2fb20e9100e1c48c2828ca2e05996"
+      "contractHash": "cb4f778522b8795eaa91807f32fb29ffe4a7582e2b027440f346c2da81efb961"
     },
     {
       "entityId": "component.toggle-group",
@@ -3502,30 +3247,21 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/toggle-group.tsx"
       ],
-      "sourceHash": "5c2b1dbf04e52b2fbd07da0f2e1a3d8078308f53acad1c3a480322ef9ef687bb",
+      "sourceHash": "b39f6af3c1d0b7b35bd2dcdf46ecd380d032207535248b30e881697549817756",
       "variantAxes": {},
       "publicProperties": [
         "children",
         "className",
-        "orientation",
         "size",
-        "spacing",
         "variant"
       ],
       "propTypeExpressions": [
         {
-          "component": "ToggleGroup",
-          "type": "ToggleGroupPrimitive.Props & VariantProps<typeof toggleVariants> & { spacing?: number orientation?: \"horizontal\" | \"vertical\" }"
-        },
-        {
           "component": "ToggleGroupItem",
-          "type": "TogglePrimitive.Props & VariantProps<typeof toggleVariants>"
+          "type": "Omit<React.ComponentProps<typeof TogglePart>, \"className\"> & { className?: string } & VariantProps<typeof toggleVariants>"
         }
       ],
-      "slots": [
-        "toggle-group",
-        "toggle-group-item"
-      ],
+      "slots": [],
       "requiredTokenRoles": [
         "radius/control",
         "radius/surface",
@@ -3534,7 +3270,7 @@
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "709f6b4e0d004ce657187c55b493c8a00c171d2c4e70297f33ef41262fa4ec07"
+      "contractHash": "6c59fbbbeb4f51cd4fc8b9c955275ce367092ff8120e73b006f4256da42e1fcf"
     },
     {
       "entityId": "component.tooltip",
@@ -3543,46 +3279,39 @@
       "sourceFiles": [
         "packages/ui/src/components/ui/tooltip.tsx"
       ],
-      "sourceHash": "6dce4e7bc3ccb729e0f9c3084a4755a0013386ad41cf44166e547e0e5fbae6dd",
+      "sourceHash": "73ae610b5058d1b24f650ba8fe967dfd840327952cd316ceb774df40c0b4eeb7",
       "variantAxes": {},
       "publicProperties": [
         "align",
         "alignOffset",
         "children",
         "className",
+        "closeDelay",
         "delay",
+        "hidden",
         "side",
         "sideOffset"
       ],
       "propTypeExpressions": [
         {
           "component": "Tooltip",
-          "type": "TooltipPrimitive.Root.Props"
-        },
-        {
-          "component": "TooltipContent",
-          "type": "TooltipPrimitive.Popup.Props & Pick< TooltipPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+          "type": "TooltipProps"
         },
         {
           "component": "TooltipProvider",
-          "type": "TooltipPrimitive.Provider.Props"
+          "type": "TooltipDelays & { children?: React.ReactNode /** @deprecated No effect: UI SDK tooltips group on their own, with their own timing. */ timeout?: number }"
         },
         {
           "component": "TooltipTrigger",
-          "type": "TooltipPrimitive.Trigger.Props"
+          "type": "Omit<TooltipContentPartProps, \"side\" | \"children\"> & { children?: React.ReactNode side?: TooltipSide }"
         }
       ],
-      "slots": [
-        "tooltip",
-        "tooltip-content",
-        "tooltip-provider",
-        "tooltip-trigger"
-      ],
+      "slots": [],
       "requiredTokenRoles": [],
       "designStateAxes": {},
       "figmaProperties": {},
       "notes": [],
-      "contractHash": "68984e3dfb5c2049328bce84ff073fb5fffe7d1a14334bd12b912d06424a9b3a"
+      "contractHash": "0f91da971170ae17ba529dc2d48bec1fa82150f8c5ed60ed0ee3ac782fa26d2f"
     }
   ]
 }

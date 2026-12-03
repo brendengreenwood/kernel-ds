@@ -24,7 +24,7 @@ export const sliderDoc: ComponentDoc = parseComponentDoc({
         "Don't use tiny steps across a wide range where landing on a specific value is nearly impossible.",
       ],
     },
-    { kind: "anatomy", slots: ["slider", "slider-track", "slider-range", "slider-thumb"] },
+    { kind: "anatomy", slots: ["slider", "slider-track", "slider-indicator", "slider-thumb"] },
     {
       kind: "useCases",
       use: [

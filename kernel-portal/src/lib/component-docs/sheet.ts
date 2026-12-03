@@ -27,16 +27,14 @@ export const sheetDoc: ComponentDoc = parseComponentDoc({
     {
       kind: "anatomy",
       slots: [
-        "sheet",
-        "sheet-trigger",
-        "sheet-close",
-        "sheet-portal",
-        "sheet-overlay",
-        "sheet-content",
+        "dialog-trigger",
+        "dialog-close",
+        "dialog-backdrop",
+        "dialog-content",
         "sheet-header",
         "sheet-footer",
-        "sheet-title",
-        "sheet-description",
+        "dialog-title",
+        "dialog-description",
       ],
     },
     {

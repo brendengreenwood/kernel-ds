@@ -31,11 +31,9 @@ export const selectDoc: ComponentDoc = parseComponentDoc({
         "select-value",
         "select-trigger",
         "select-content",
-        "select-label",
+        "select-group-label",
         "select-item",
         "select-separator",
-        "select-scroll-up-button",
-        "select-scroll-down-button",
       ],
     },
     {

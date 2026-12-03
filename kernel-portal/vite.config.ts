@@ -100,7 +100,6 @@ export default defineConfig({
       "react",
       "react-dom",
       "react-hook-form",
-      "@base-ui/react",
       "@ui-sdk/core",
       "@ui-sdk/react",
       "@formkit/auto-animate",
@@ -111,7 +110,6 @@ export default defineConfig({
       "border-beam",
       "class-variance-authority",
       "clsx",
-      "cmdk",
       "date-fns",
       "embla-carousel-react",
       "input-otp",
@@ -124,7 +122,6 @@ export default defineConfig({
       "shadcn",
       "tailwind-merge",
       "tw-animate-css",
-      "vaul",
     ],
   },
 })

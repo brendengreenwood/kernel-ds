@@ -24,7 +24,7 @@ export const radioGroupDoc: ComponentDoc = parseComponentDoc({
         "Don't leave the group with no default and no clear \"none\" option if a choice is required.",
       ],
     },
-    { kind: "anatomy", slots: ["radio-group", "radio-group-item", "radio-group-indicator"] },
+    { kind: "anatomy", slots: ["radio-group", "radio", "radio-indicator"] },
     {
       kind: "useCases",
       use: [

@@ -24,7 +24,7 @@ export const hoverCardDoc: ComponentDoc = parseComponentDoc({
         "Don't use it for a one-line hint — that's a Tooltip.",
       ],
     },
-    { kind: "anatomy", slots: ["hover-card", "hover-card-trigger", "hover-card-portal", "hover-card-content"] },
+    { kind: "anatomy", slots: ["hover-card-trigger", "hover-card-content"] },
     {
       kind: "useCases",
       use: [

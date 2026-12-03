@@ -51,7 +51,7 @@ function Slider({
       aria-labelledby={ariaLabelledBy}
       {...props}
     >
-      <SliderControlPart className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=horizontal]:h-3 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-3 data-[orientation=vertical]:flex-col">
+      <SliderControlPart className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=horizontal]:h-1 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-1 data-[orientation=vertical]:flex-col">
         <SliderTrackPart className="relative grow select-none before:absolute before:rounded-full before:bg-muted data-[orientation=horizontal]:mx-1.5 data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:before:-inset-x-1.5 data-[orientation=horizontal]:before:inset-y-0 data-[orientation=vertical]:my-1.5 data-[orientation=vertical]:w-1 data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:-inset-y-1.5">
           <SliderIndicatorPart className="bg-primary select-none before:absolute before:bg-primary data-[orientation=horizontal]:before:inset-y-0 data-[orientation=horizontal]:before:end-full data-[orientation=horizontal]:before:w-1.5 data-[orientation=horizontal]:before:rounded-s-full data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:top-full data-[orientation=vertical]:before:h-1.5 data-[orientation=vertical]:before:rounded-b-full" />
           {Array.from({ length: thumbs }, (_, index) => (

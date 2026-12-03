@@ -36,7 +36,7 @@ export const tabsDoc: ComponentDoc = parseComponentDoc({
     },
     {
       kind: "anatomy",
-      slots: ["tabs", "tabs-list", "tabs-trigger", "tabs-content", "tab-count", "tab-dot"],
+      slots: ["tabs", "tabs-list", "tabs-tab", "tabs-panel", "tab-count", "tab-dot"],
     },
     {
       kind: "api",
