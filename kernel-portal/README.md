@@ -37,9 +37,9 @@ node scripts/mobile-audit.mjs <url> [url...]    # 390px scan: overflow, clipped 
   and `/components/:slug` component pages. Old `#anchor` bookmarks redirect
   to their route on load
 - **Tailwind CSS v4** via `@tailwindcss/vite`; all tokens live in `src/index.css`
-- **shadcn/ui** components in `src/components/ui/` (**Base UI** primitives,
-  `base-nova` style — migrated from Radix 2026-07-04 per decision 0005;
-  reports in `.migration/`)
+- **shadcn-style** components from `@kernel/ui` (**UI SDK** behaviours,
+  `@ui-sdk/react` — rewritten from Base UI 2026-12-03 per decision 0098;
+  the earlier Radix → Base UI reports are in `.migration/`)
 - `next-themes` drives light/dark via the `class` attribute (works outside Next)
 
 ## File map
@@ -115,8 +115,8 @@ src/
 > and `size` (**compact/default/comfortable**, on the control-height tokens),
 > plus `<TabCount>` (trailing count badge) and `<TabDot>` (notification dot);
 > tabs also take a leading MDI icon. Strips scroll in place on mobile.
-> Arrow keys activate tabs automatically — `TabsList` defaults Base UI's
-> `activateOnFocus` to `true` for shadcn/Radix parity (overridable;
+> Arrow keys activate tabs automatically — UI SDK's default,
+> matching shadcn/Radix (set `activation="manual"` on `Tabs` to opt out;
 > decision 0023).
 > `ui/command.tsx` diverges from stock in one class: the palette input is
 > `text-base md:text-sm` so iOS Safari doesn't zoom on focus (decision 0007).
@@ -137,8 +137,7 @@ src/
 > at the call site), the popup is `min-w-[max(var(--anchor-width),9rem)]`
 > — never narrower than the trigger or its own content — the list carries
 > `p-1` with roomier items (`py-1.5 pl-2`), and the menu drops *below* the
-> field, left-aligned (`alignItemWithTrigger` defaults off, `align`
-> defaults `start`) instead of Base UI's macOS-style overlay.
+> field, left-aligned (`align` defaults `start`) rather than overlaying the trigger.
 
 > **Control density (decision 0010):** interactive controls take their
 > height from three tokens — `--control-h-sm` 32px · `--control-h` 38px ·
@@ -308,13 +307,29 @@ the 2026-07 component-completeness pass closed the two remaining pending rows
 promoted to ready, while Contract detail and Settlement statement remain
 experimental with a concrete four-page domain-lineup blocker.
 
-## Base UI notes (post-migration)
+## UI SDK notes (decision 0098)
 
-- Triggers compose via `render={<Button/>}` instead of `asChild` (the vaul
-  drawer still uses `asChild`).
+- Every interactive wrapper in `@kernel/ui` runs on `@ui-sdk/react`; Base UI,
+  `cmdk` and `vaul` are gone. Read `node_modules/@ui-sdk/react/docs/llms.txt`
+  before changing one.
+- Triggers compose via `render={<Button/>}`. `DrawerTrigger`/`DrawerClose`
+  still accept `asChild` for source compatibility.
+- UI SDK parts own `data-slot`. Renamed slots: `tabs-trigger` → `tabs-tab`,
+  `tabs-content` → `tabs-panel`, `accordion-content` → `accordion-panel`,
+  `collapsible-content` → `collapsible-panel`, `toggle-group-item` → `toggle`,
+  `radio-group-item` → `radio`, `slider-range` → `slider-indicator`,
+  `*-overlay` → `*-backdrop`; dropdown, context and menubar parts share
+  `menu-*`; Sheet parts report `dialog-*`. `Button` keeps a caller's
+  `data-slot`, so `render={<Button/>}` triggers keep their part's slot.
+- Popups render in the browser top layer: no Portal, Positioner or z-index.
+  The `*Portal` exports remain as pass-throughs.
+- Open/close motion is `data-starting-style` / `data-ending-style`
+  transitions on the motion tokens (tw-animate classes removed from these
+  components).
 - Accordion/ToggleGroup values are arrays; single-open is the default.
-- Behavior deltas vs the Radix era, deliberately not patched: menu
-  checkbox/radio items don't close on click, navigation-menu hover delay is
-  50ms. Details in `.migration/project.md`. (Tabs' manual-activation delta
-  was overridden 2026-07-10 — tabs now activate on arrow focus, decision
-  0023.)
+- Behaviour deltas vs Base UI, not patched: accordion triggers no longer
+  move with arrow keys (Tab does); context menus open at the pointer and
+  need `tabIndex={0}` on the trigger for Shift+F10; submenus use UI SDK's
+  default placement; `DirectionProvider` no longer drives behaviour (UI SDK
+  reads `dir` from the DOM); Button `onClick` returning a Promise puts the
+  button in a pending state; menu checkbox/radio items still stay open.

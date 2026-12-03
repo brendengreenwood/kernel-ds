@@ -26,5 +26,5 @@
   "sourceFiles": [
     "packages/ui/src/components/ui/navigation-menu.tsx"
   ],
-  "note": "Base UI behavior (documented, intended): hover-open delay tuned to 50ms."
+  "note": "UI SDK behavior (documented, intended): panels open on hover after UI SDK's default delay; pass `delay` to tune it."
 }

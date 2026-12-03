@@ -2,7 +2,7 @@
 
 > Living document. Edited in place on every change. History lives in
 > `worklog/`; rationale lives in `decisions/`; retired sections in `archive/`.
-> Last touched: 2026-11-08
+> Last touched: 2026-12-03
 
 ## What this project is
 
@@ -14,7 +14,8 @@ The **Kernel design system** for a grain-buying merchant platform — a
 see `archive/2026-07-10-static-preview.md`):
 
 - **`kernel-portal/`** — a runnable Vite 8 + React 19 + TypeScript portal
-  using shadcn/ui (Base UI, `base-nova` style — see decision 0005) +
+  using shadcn-style components on UI SDK behaviours (`@ui-sdk/react` —
+  see decision 0098, which supersedes 0005) +
   Tailwind CSS v4 + React Router. Tokens live in
   `packages/ui/src/styles.css`; public components in `packages/ui/src/components/ui/`
   (shadcn) and portal-only sections in `src/components/portal/`; entry
@@ -26,6 +27,8 @@ The portal is **per-page** (decision 0011): every side-rail item is its
 own route, not a section of one long scroll.
 
 ## Current state
+
+- **The component layer is UI SDK, on a branch** (decision 0098, 2026-12-03): all 39 interactive wrappers in `packages/ui` were rewritten from Base UI onto `@ui-sdk/react`, with exports, props, class strings and tokens kept. 47 of 57 portal pages are pixel-identical to `main` in light and dark; the rest differ only in anatomy slot names. The work lives on `claude/sweet-brown-ecxzm5`, not `main`. In flight: Figma component evidence is stale against the regenerated contracts (`ds:check` fails on it) until the components are re-verified in Figma. UI SDK is a public beta, so upgrades go through the same baseline-vs-branch visual comparison.
 
 - **The map grammar is portal-canonical** (decision 0088, 2026-11-07): `/map-grammar` (`pattern.map-grammar`, documentation-only) is the single statement of the maps visual language — three layers (ground, marks, chrome), one job per visual channel with a binding "never means" column, the hue ledger as live token swatches, named zoom stops, and an explicit tile-source binding split (grammar travels to any MapLibre basemap; layer ids and handoff zooms are re-bound per source — prototype on OpenFreeMap, work app on CARTO Voyager). The map kit stays in the origination-map prototypes; `@kernel/ui` takes no MapLibre dependency until a second consumer exists. Prototype `MAP-DESIGN-SYSTEM.md` docs now defer to this page.
 - **Pricing scenario is a portal domain page** (2026-11-08): `/pricing-scenario` (`domain.pricing-scenario`, experimental) renders the Merchant's central business object from the work-vault domain model — identity (location + commodity + contract month + time of shipment) fixed when editing vs refreshable Posted Bid Date, one scenario per shipment window with per-row band and stale state, stale thresholds by band (Nearby 2 business days / Deferred 10 / 6+ months never, CBOT grain calendar), and version history (every save versions the one scenario; Originators see the latest published version only). Joins Contract detail and Settlement statement in the Domain group; statuses Draft/Expired use the status ledger verbatim, Published/Archived reuse settled/cancelled hues until the ledger grows scenario states.
@@ -228,12 +231,15 @@ own route, not a section of one long scroll.
   mechanism; a future fixed grid would supersede 0033.
 - Component coverage: shadcn registry components themed with Kernel tokens,
   form-element toolkit (states/sizes/affixes), CRUD patterns, status badges.
-- Portal runs on **Base UI** (`@base-ui/react`, style `base-nova`) as of
-  2026-07-04 — decision 0005 executed; radix removed. Migration reports in
-  `kernel-portal/.migration/`; flagged behavior deltas: menu
-  checkbox/radio items don't close on click, nav-menu 50ms hover delay
-  (tabs' manual-activation delta was overridden 2026-07-10 — tabs now
-  activate automatically on arrow focus, decision 0023).
+- `@kernel/ui` runs on **UI SDK** (`@ui-sdk/react` 0.1.0-beta.23) as of
+  2026-12-03 — decision 0098; Base UI, `cmdk` and `vaul` are removed.
+  Parts own `data-slot` (renames listed in 0098), popups render in the top
+  layer, open/close motion is `data-starting-style` / `data-ending-style`.
+  Behaviour deltas left as they are: accordion triggers don't move with
+  arrow keys, context menus open at the pointer, submenus use UI SDK
+  placement, menu checkbox/radio items still stay open on click. Tabs
+  still activate on arrow focus (decision 0023). The Radix → Base UI
+  reports in `kernel-portal/.migration/` are history.
 - **Component lifecycle statuses** (decision 0006): experimental/ready/
   deprecated tracked in `kernel-portal/src/lib/component-meta.ts`, shown as
   Primer-style per-component side-rail entries with maturity pills and a
@@ -765,6 +771,8 @@ Live audits cross the repository/MCP process boundary through decision 0079's co
 Per decision 0080, contracts separate strict code-public fields (variant axes, public properties, `data-slot` anatomy) from reviewed Figma-only fields (`designStateAxes`, `figmaProperties`) authored in `docs/figma/component-contract-overrides.json`. The live audit compares real Figma property definitions, axes, `kernel.dsds`/`dataSlot` anatomy metadata, and required semantic token roles against the contract; the accessibility checklist is contract-derived and evidence-based, deferring accessible name/role proof to the portal runtime proof. Transaction rollback scopes created-node deletion to snapshot scope roots with exact reported/discovered agreement, snapshots Components-page section geometry for reflow rollback, and automatically restores evidence/layout bytes with a resumable restore handoff when a migration fails after full-audit persistence.
 
 ## Open questions
+
+- **UI SDK follow-ups (decision 0098):** Should the rewrite live in its own repository rather than a branch? Should the Install page stop describing the shadcn CLI path, which yields Base UI components? Should Kernel Studio's design agent use UI SDK's agent bridge? Should accordion arrow-key navigation be restored locally?
 
 - **`mobile-audit` measures comfort, not reachability** (2026-08-02). It checks
   overflow, clipping, sub-16px inputs and hit areas — and it reported 0/0/0/0

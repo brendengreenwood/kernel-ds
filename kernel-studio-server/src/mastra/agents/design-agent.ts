@@ -32,7 +32,7 @@ Design doctrine:
 - Style with Kernel CSS custom properties in inline styles: --background, --foreground, --card, --border, --muted, --muted-foreground, --brand-*, --status-*, --font-mono, --radius, --control-h-*.
 - Numeric agricultural values use var(--font-mono), fontVariantNumeric: "tabular-nums", and right alignment where tabular.
 - Persistent lifecycle state uses <Kernel.StatusBadge status="..." />. Momentary outcomes use Kernel Badge or Alert variants.
-- Base UI trigger components usually use render={<Kernel.Button>...</Kernel.Button>} rather than asChild. DrawerTrigger is the known exception.
+- Trigger components (UI SDK parts) usually use render={<Kernel.Button>...</Kernel.Button>} rather than asChild. DrawerTrigger is the known exception.
 - Accordion and ToggleGroup values are arrays.
 - Select items are object maps such as items={{ elevator: "North elevator" }}.
 - Mount into the provided screen root only; never create another React root.

@@ -11,7 +11,7 @@ import tailwindcss from "@tailwindcss/vite"
 // monorepo was split (decisions 0047–0052), and the components' own internal
 // imports are still `@/components/ui/*` and `@/lib/utils` relative to their new
 // home — so repointing this one line is the whole migration. Their bare deps
-// (@base-ui/react, @mdi/js, …) are workspace dependencies of packages/ui and
+// (@ui-sdk/react, @mdi/js, …) are workspace dependencies of packages/ui and
 // resolve from the ROOT node_modules, which is why the build now needs a root
 // install rather than a kernel-portal one.
 const ds = path.resolve(__dirname, "../packages/ui/src")

@@ -6,7 +6,7 @@ import { Section } from "./section"
 import { typeStyles } from "@/lib/type-styles"
 import { cn } from "@kernel/ui/utils"
 
-const setup = `# a Tailwind v4 + shadcn/ui project (components on Base UI, base-nova style)
+const setup = `# a Tailwind v4 + shadcn/ui project (base-nova style)
 npm create vite@latest my-app -- --template react-ts
 npx shadcn@latest init`
 
@@ -44,7 +44,7 @@ export function InstallSection() {
       id="install"
       eyebrow="Get started"
       title="Install & usage"
-      lead="Kernel is a Tailwind v4 token layer for shadcn/ui — components on Base UI (base-nova), icons from MDI, native fonts only. There's no package to add: the token layer in this repo is the source of truth. Drop it into a shadcn project and every component re-themes."
+      lead="Kernel is a Tailwind v4 token layer for shadcn/ui — components from @kernel/ui on UI SDK behaviours, icons from MDI, native fonts only. There's no package to add: the token layer in this repo is the source of truth. Drop it into a shadcn project and every component re-themes."
     >
       <div className="space-y-6">
         <div>
@@ -65,7 +65,7 @@ export function InstallSection() {
           </h4>
           <CodeBlock lang="terminal" code={add} />
           <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-muted-foreground">
-            Components resolve to <span className="font-mono text-foreground">base-nova</span> (Base UI),
+            Components resolve to <span className="font-mono text-foreground">base-nova</span> (Base UI) when added with the shadcn CLI — Kernel's own wrappers in @kernel/ui run on UI SDK —
             not Radix. Generated files import <span className="font-mono text-foreground">lucide-react</span> —
             redirect those to the MDI shim:
           </p>

@@ -585,7 +585,7 @@ export const catalog = [
     "sourceFiles": [
       "packages/ui/src/components/ui/context-menu.tsx"
     ],
-    "note": "Base UI behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
+    "note": "UI SDK behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
   },
   {
     "id": "component.data-table",
@@ -734,7 +734,7 @@ export const catalog = [
     "sourceFiles": [
       "packages/ui/src/components/ui/dropdown-menu.tsx"
     ],
-    "note": "Base UI behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
+    "note": "UI SDK behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
   },
   {
     "id": "component.empty",
@@ -1082,7 +1082,7 @@ export const catalog = [
     "sourceFiles": [
       "packages/ui/src/components/ui/menubar.tsx"
     ],
-    "note": "Base UI behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
+    "note": "UI SDK behavior (documented, intended): checkbox/radio menu items stay open on click for multi-select."
   },
   {
     "id": "component.message",
@@ -1200,7 +1200,7 @@ export const catalog = [
     "sourceFiles": [
       "packages/ui/src/components/ui/navigation-menu.tsx"
     ],
-    "note": "Base UI behavior (documented, intended): hover-open delay tuned to 50ms."
+    "note": "UI SDK behavior (documented, intended): panels open on hover after UI SDK's default delay; pass `delay` to tune it."
   },
   {
     "id": "component.page-header",

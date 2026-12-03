@@ -78,10 +78,10 @@ describe("ds-bundle tools", () => {
     const result = toolResult(await listComponentsTool.execute!({}, dummyContext), listComponentsResultSchema);
     // shadcn-style subcomponent names ship in the bundle...
     expect(result.exports).toEqual(expect.arrayContaining(["TabsList", "TabsTrigger", "TabsContent", "CardHeader"]));
-    // ...Base UI-style names do not (agents guessing these crashed screens at runtime).
+    // ...primitive-library-style names do not (agents guessing these crashed screens at runtime).
     expect(result.exports).not.toContain("TabsTab");
     expect(result.exports).not.toContain("TabsPanel");
-    // An overrun past the entry export map would sweep in internal Base UI
+    // An overrun past the entry export map would sweep in internal primitive-library
     // part maps (Root/Panel/Trigger...) that are undefined on window.Kernel.
     expect(result.exports).not.toContain("Root");
     expect(result.exports).not.toContain("Panel");

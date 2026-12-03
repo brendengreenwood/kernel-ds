@@ -65,7 +65,7 @@ export const comboboxDoc: ComponentDoc = parseComponentDoc({
           name: "items",
           type: "readonly T[]",
           description:
-            "The option set, passed to Combobox (the Base UI root). The primitive filters it for you — don't filter children by hand.",
+            "The option set, passed to Combobox (the root). The primitive filters it for you — don't filter children by hand.",
         },
       ],
     },
